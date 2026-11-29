@@ -78,3 +78,109 @@ First formatting rerun at `fc6452b626e45e15d224b8f31bcdd36a21fa7d26`, [Assurance
 #198 exact head `dfb5186f7121522ded9fea0266d12e535b60b275`: [workflow-policy job 140225346063](https://github.com/edithatogo/standards_check/actions/runs/45912877355/job/140225346063) and aggregate passed. Python 977 passed, 3 skipped, combined 91.29%, patch 100%; all seven protected contexts and CodeQL passed. [Independent review](https://github.com/edithatogo/standards_check/pull/198#issuecomment-7205868212) completed without findings or unresolved threads. Protected squash merge `62ca1e027a7c5c9500e2c0787814b3d9d06b9a1d`; branch deletion read back. [Receiving Assurance 45913342187](https://github.com/edithatogo/standards_check/actions/runs/45913342187) was in progress at inspection. Offline security queued.
 
 T04.003 next execution is explicitly native, with no Searchright service, network acquisition, passport repin or shared-schema change. Freeze the existing flat-flow test data without changing values in `tests/fixtures/searchright-exchange/complete-flow.json`; existing Python tests consume the same file. The new explicit native test uses the existing locked StandardFlow CLI built by Assurance, existing scene/SVG validators and count parser; ordinary Python discovery does not try to build a second CLI. Run scene-json, SVG and text on the candidate mapping and compare independent count vectors at nine nodes, eight edges, label and ARIA counts, exclusion labels/order and complete text equivalent. Directly mutate records_screened by +1 in the mapped native input; require native validation SF-PRISMA-010 and no output artifact, not merely Python precheck rejection. Retain the synthetic original, mapped view/receipt, outputs, negative input and stderr plus SHA-256 pins of inputs, contracts, mapping, lock/toolchain, test and executable in the existing Python coverage artifact. No new workflow, production dependency or production adapter; native results are pending the hosted test. This is a bounded native rendering test, not consumer runtime acceptance. Keep T04.001–004 open; next after native success is a jointly owned, separately qualified receiving canary under existing Searchright #843, then native CEDAR/MIRcat comparisons and any future profile clarification.
+
+
+### Verified native execution and protected integration — 29 November 2026
+
+[PR #199](https://github.com/edithatogo/standards_check/pull/199) merged through normal
+protection as `930ae661ebecd826f4c4108d983116adf83fbce9`. The final candidate was
+`eb28124130a8932083346c7ce25e85da22569345`, based on `62ca1e027a7c5c9500e2c0787814b3d9d06b9a1d`.
+The receiving tree `7ca53ee407f7a95ff6a8f9daaa75e3982b24f426` exactly matches the candidate.
+Merged branch deletion was read back. Earlier pending and failed receipts above remain historical.
+
+[Assurance 45913432578](https://github.com/edithatogo/standards_check/actions/runs/45913432578)
+checked out test merge `7f4bcc6494e62f464ea1fbee0a90f42fd242bc07`.
+The [Python job](https://github.com/edithatogo/standards_check/actions/runs/45913432578/job/140226915065)
+recorded 977 regressions passed, three skipped, the explicit native test passed in 0.44 seconds,
+and 91.29% combined coverage (13,549 covered statements/branches out of 14,842).
+All seven app-bound required contexts, CodeQL, patch coverage, three operating-system jobs,
+workflow policy, dependency review and boundary mutations passed on the candidate.
+[Automated exact-head review](https://github.com/edithatogo/standards_check/pull/199#issuecomment-7205949592)
+completed without findings or unresolved threads. A separate read-only implementation review
+found no blocking issue. No human approval is claimed; the existing policy requires none.
+
+Downloaded [Python artifact 15160778295](https://github.com/edithatogo/standards_check/actions/runs/45913432578/artifacts/15160778295).
+Its archive digest matched GitHub metadata, its `commit.txt` matched the tested merge,
+all eight artifact hashes matched, and all nine source/code/contract pins matched the checkout.
+The [retained receipt](native-conservation-receipt-20261129.json) preserves those exact bindings
+and the original native observations. The observed result was:
+
+| Native assertion | Observed result |
+| --- | --- |
+| Numerical labels and ARIA labels | All nine independently expected node vectors matched. |
+| Topology and order | Nine nodes in exact reading order; eight independently specified edge endpoints. |
+| Full-text exclusions | Synthetic A then Synthetic B, one report each. |
+| Output conservation | SVG structure, visible text, accessible labels and full text matched the scene. |
+| Direct native one-count mutation | Exit 1; `SF-PRISMA-010` and `SF-PRISMA-011`; rejected SVG absent. |
+| Authority and admission | Candidate-only mapping, consumer runtime unqualified, zero canonical packs promoted. |
+
+This is one synthetic fixture and one database/register-only template. Full SVG/text consistency
+uses the generated scene as its reference; there is no independent full-label or edge-kind
+oracle. The enclosing archive supplies checkout identity. Byte hashes establish integrity,
+not provenance authenticity, source rights or consumer acceptance.
+
+#### Receiving-main verification
+
+[Receiving Assurance 46239565183](https://github.com/edithatogo/standards_check/actions/runs/46239565183)
+passed at `930ae661ebecd826f4c4108d983116adf83fbce9`. All seven required checks passed.
+The native test passed in 0.51 seconds; regressions again recorded 977 passed, three skipped
+and 91.29% combined coverage. Downloaded [artifact 15300884572](https://github.com/edithatogo/standards_check/actions/runs/46239565183/artifacts/15300884572),
+verified its archive digest and `commit.txt`, and compared all eight native files and nine
+source/code/contract pins. The native receipt, executable digest and every retained native
+artifact are identical to the candidate evidence. The receiving comparison is retained in
+the same [machine-readable receipt](native-conservation-receipt-20261129.json).
+
+[Receiving privacy](https://github.com/edithatogo/standards_check/actions/runs/46239565209)
+passed with zero secret, blocking or advisory findings and complete coverage of all five
+changed files. [Ten dependency inventories](https://github.com/edithatogo/standards_check/actions/runs/46239565185)
+passed with no modified inputs or unmatchable components. The optional
+[offline-security run](https://github.com/edithatogo/standards_check/actions/runs/46239565451)
+was still queued at inspection; it supplies no detector result.
+
+#### Retrospective and remaining acceptance
+
+The previous receiving push at `62ca1e0` also completed all seven required contexts;
+[Assurance 45913342187](https://github.com/edithatogo/standards_check/actions/runs/45913342187)
+passed with 977 regressions, three skips and 91.29% combined coverage. Its ten dependency
+inventories reported no modified inputs or unmatchable components.
+A later [scheduled full-history privacy run](https://github.com/edithatogo/standards_check/actions/runs/46141046246/job/140966829245)
+failed on a public coverage-checksum string in separate open PR #180 history. The checksum
+matches the public artifact metadata; the exact central-review hold remains with its existing
+owner. [New scheduled spillover observation](https://github.com/edithatogo/standards_check/pull/180#issuecomment-7252717811)
+links the earlier full triage. No suppression, history rewrite or branch takeover was performed.
+The older optional offline-security attempts cancelled after waiting for a qualified runner;
+they provide no completed detector evidence.
+
+The source-receipt retrospective command was attempted on the native receipt and rejected it
+as an unsupported receipt type: it expects source-survey or authoritative-article records.
+No source acquisition occurred in this native increment. Keep that diagnostic contract intact;
+use the native receipt's explicit file and code pins for this evidence type. The local quick
+profile ran 67 Python tests successfully with three skips, then stopped because Cargo is absent.
+The exact hosted native build and full required checks supply the Rust execution evidence.
+No additional parser, source acquisition, model or runtime is justified by this successful slice.
+
+Fresh Searchright readback still pins main `444c5199c0887c0259fe47c3d2545b5c6b877d6d` and the old
+StandardFlow passport revision. Both consumer interactions remain `prepared_not_executed`.
+The existing [receiver request](https://github.com/edithatogo/searchright/issues/843#issuecomment-7204356508)
+requires a complete immutable producer receipt, explicit edition/recipe mapping and a native
+consumer fixture with degraded-mode and rollback evidence. Its Tracks 08/13 owner retains
+that lane. The [verified native receipt handoff](https://github.com/edithatogo/searchright/issues/843#issuecomment-7252754454)
+provides the exact receiving revision, complete synthetic input and artifact without changing
+the passport. Existing metadata/analytical canaries do not establish pack/flow rendering acceptance.
+T04.001–004 remain open. The next available StandardFlow increment is the pinned CEDAR/MIRcat
+representation comparison; any service import/export, profile amendment, external feedback
+and publication claim retain their separate evidence gates.
+
+Rollback: revert the additive #199 test, fixture extraction and CI invocation through a protected
+PR, retaining #197/#198, the original consumer passport and the historical verification record.
+
+
+### Executed comparator schema slice — 29 November 2026
+
+The [CEDAR/MIRcat comparison](representation-schema-comparison-20261129.md) advances T04.002
+from source inspection to 25 reproducible structural observations on exact upstream bytes.
+Five focused tests cover source/fixture integrity, generated CEDAR fragment correspondence,
+offline reference closure, positive/negative controls and a retained machine-readable report.
+The comparison identifies reusable metadata/vocabulary mechanisms and explicit preservation
+limits. It does not execute either native service or qualify URI/IRI, JSON-LD or import/export.
+The original failed URI expectations and the final shape-only configuration remain explicit.
