@@ -142,6 +142,7 @@ def test_larger_qwen_is_local_only(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="baseline"):
         hosted.main()
 
+
 @pytest.mark.parametrize("model", ["liquid/d1.3-ultra", "baseten/bison-1"])
 def test_openrouter_decision_pair_uses_frozen_fixture_and_exact_identity(model, monkeypatch, tmp_path):
     assert hosted.DECISION_MODELS[model] == (
@@ -179,4 +180,3 @@ def test_openrouter_decision_pair_uses_frozen_fixture_and_exact_identity(model, 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(SystemExit, match="credential"):
         hosted.main()
-
