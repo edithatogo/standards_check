@@ -367,3 +367,14 @@ The isolated local registry-excerpt regression failed for both absent
 model IDs then passed with both exact mappings (Python 3.13.5); this is
 not full module or repository testing. Exact-head fixture, integration,
 coverage, security, independent review and receiving-main gates pending.
+
+Review follow-up (5 December): correct top-level test spacing. The hosted
+OpenRouter path is explicitly alpha, not a stable contract. Before any
+paid synthetic experiment, verify current provider documentation, archive
+schema/contract digest, exact requested and returned identity, provider,
+price and data terms. Prefer a versioned stable endpoint if available;
+otherwise require explicit alpha-risk acceptance and a bounded compatibility
+canary. A changed or unknown response schema/identity holds execution and
+invalidates comparative qualification. No live calls in routine CI; no
+scientific claim from a stub. Earlier Repository health run 47490669324
+failed during runner setup (repository access blocked), not a test result.
