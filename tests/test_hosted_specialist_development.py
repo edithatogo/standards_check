@@ -141,3 +141,42 @@ def test_larger_qwen_is_local_only(monkeypatch, tmp_path):
                                      "--output", str(tmp_path / "out.json")])
     with pytest.raises(SystemExit, match="baseline"):
         hosted.main()
+
+@pytest.mark.parametrize("model", ["liquid/d1.3-ultra", "baseten/bison-1"])
+def test_openrouter_decision_pair_uses_frozen_fixture_and_exact_identity(model, monkeypatch, tmp_path):
+    assert hosted.DECISION_MODELS[model] == (
+        "https://openrouter.ai/api/alpha/decisions", "OPENROUTER_API_KEY"
+    )
+    calls = []
+
+    def post(payload):
+        assert set(payload) == {"model", "state", "questions"}
+        assert payload["model"] == model
+        assert set(payload["state"]) == {"A", "B"}
+        calls.append(payload)
+        return {"model": model, "answers": {}}
+
+    result = hosted.evaluate_decision(ROOT, model, post)
+    assert len(calls) == 36
+    assert result["fixture_sha256"] == hosted.FIXTURE_HASH
+    assert result["requested_model"] == model
+    assert result["scientific_qualification"] is False
+    assert result["canonical_packs_promoted"] == 0
+    assert all(row["invalid"] for row in result["records"])
+    with pytest.raises(ValueError, match="identity"):
+        hosted.evaluate_decision(ROOT, model, lambda _: {"model": "unverified", "answers": {}})
+
+    args = ["hosted", "--model", model, "--output", str(tmp_path / "out.json"),
+            "--max-requests", "36"]
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(SystemExit, match="authorization"):
+        hosted.main()
+    monkeypatch.setattr(sys, "argv", args + ["--allow-hosted-public-development"])
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    with pytest.raises(SystemExit, match="not PR CI"):
+        hosted.main()
+    monkeypatch.delenv("GITHUB_ACTIONS")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    with pytest.raises(SystemExit, match="credential"):
+        hosted.main()
+
