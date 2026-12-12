@@ -332,3 +332,49 @@ rerun the exact source-only lane. No real-source structural observation yet
 from this job; earlier candidate PDF acquisition evidence retained.
 
 The [orthogonal task-framing record](orthogonal-task-framing-20261126.md) supersedes the pending MiniCPM and issuer-probe status: actual MiniCPM7/36 with 29 length abstentions and the two-reader main-ID/JATS receipts are recorded there, plus a fixed RRF diagnostic and new framing arms. Preserve historical reports and independent qualification holds.
+
+## 5 December 2026 — Liquid d1.3-ultra and Bison 31B paired development
+
+Tracks 01/05, #111/#158; shared maintenance qualification is separately owned
+by [repository-standards #297](https://github.com/edithatogo/repository-standards/pull/297).
+OpenRouter documents both exact requested identifiers on its Decisions API:
+[liquid/d1.3-ultra](https://openrouter.ai/liquid/d1.3-ultra) and
+[baseten/bison-1](https://openrouter.ai/baseten/bison-1), USD 0.042 and 0.10 per
+million input tokens respectively. Neither is a free route. Direct Baseten
+advertises a mutable latest alias, not an immutable release; do not substitute
+it. Bison also has [open weights](https://huggingface.co/baselabs/bison-1)
+with MIT modifications and Apache-2.0 base terms; separate local rights,
+runtime and resource qualification required. No exact Liquid downloadable
+checkpoint verified.
+
+The existing hosted specialist development CLI registers both named IDs on
+the same fixed endpoint, preserving local explicit opt-in, exact fixture
+hash, 36-request budget per arm, identity check, probability validation,
+no redirects/retries and no GitHub Actions hosted execution. Tests inject
+responses only. No credential accessed and no hosted call performed.
+Run only after separate spend/egress/terms authorization and endpoint
+compatibility canary. Bind exact requested/returned identity, actual
+provider and usage to a dated receipt; model ID is not an immutable
+checkpoint. Keep the current d1.2-ultra and d1-2B controls and both direct
+and directional framing. The historical 36 cases are consumed synthetic
+development, not an independent holdout. Compare paired gains/losses,
+false equivalence, abstention coverage, full probability distributions,
+Brier/calibration, latency and verified total costs, including failures;
+freeze a family-disjoint independent reference before any qualification.
+No routine inference, private source upload or canonical admission.
+
+The isolated local registry-excerpt regression failed for both absent
+model IDs then passed with both exact mappings (Python 3.13.5); this is
+not full module or repository testing. Exact-head fixture, integration,
+coverage, security, independent review and receiving-main gates pending.
+
+Review follow-up (5 December): correct top-level test spacing. The hosted
+OpenRouter path is explicitly alpha, not a stable contract. Before any
+paid synthetic experiment, verify current provider documentation, archive
+schema/contract digest, exact requested and returned identity, provider,
+price and data terms. Prefer a versioned stable endpoint if available;
+otherwise require explicit alpha-risk acceptance and a bounded compatibility
+canary. A changed or unknown response schema/identity holds execution and
+invalidates comparative qualification. No live calls in routine CI; no
+scientific claim from a stub. Earlier Repository health run 47490669324
+failed during runner setup (repository access blocked), not a test result.

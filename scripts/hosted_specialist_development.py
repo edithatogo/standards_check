@@ -16,6 +16,8 @@ FIXTURE_PATH = "contracts/examples/semantic-reconciliation-synthetic-v1.json"
 FIXTURE_HASH = "55d1dd465c413a4d64890974de42a9719c63b7a711f8172eb70b35160b28c3d0"
 BASELINE_HASH = "09ba04a03e5942f71b3d18e6c6c2f0f3050298ad120d0b6d56ea209b29660bad"
 DECISION_MODELS = {
+    "liquid/d1.3-ultra": ("https://openrouter.ai/api/alpha/decisions", "OPENROUTER_API_KEY"),
+    "baseten/bison-1": ("https://openrouter.ai/api/alpha/decisions", "OPENROUTER_API_KEY"),
     "d1.2-ultra": ("https://api.liquid.ai/decisions/v1/systemone", "LIQUID_API_KEY"),
     "d1.2": ("https://api.liquid.ai/decisions/v1/systemone", "LIQUID_API_KEY"),
     "jev-1.13.0": ("https://api.typesafe.ai/v1/systemone", "TYPESAFE_API_KEY"),
