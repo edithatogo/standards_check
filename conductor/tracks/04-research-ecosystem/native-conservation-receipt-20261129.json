@@ -1,0 +1,222 @@
+{
+  "archive_sha256": "c3965dc822677f829425e6d982103ded5972bf40db069105280e7fb230597c50",
+  "artifact_id": 15160778295,
+  "artifact_name": "coverage-python-7f4bcc6494e62f464ea1fbee0a90f42fd242bc07",
+  "base_revision": "62ca1e027a7c5c9500e2c0787814b3d9d06b9a1d",
+  "candidate_revision": "eb28124130a8932083346c7ce25e85da22569345",
+  "job_id": 140226915065,
+  "limits": [
+    "One synthetic fixture and one new database/register template.",
+    "Independent numerical node vectors, reason labels/order and edge endpoints; full SVG/text conservation is relative to the generated scene.",
+    "The enclosing archive supplies checkout identity. Hashes demonstrate byte integrity, not independent authenticity.",
+    "No Searchright runtime canary, CEDAR/MIRcat service execution, rights admission, profile approval or canonical pack promotion."
+  ],
+  "native_receipt": {
+    "artifacts": {
+      "mapped-flow.json": "91c961ba31bd8b7e0ea96c3fa56cfe9a115004f775f85d38b0a09a48af0bdeda",
+      "mapping.json": "38ac8b10f360a2d49bb5900725f1474ec3d3aa119c9127633ce2bf8832f51b69",
+      "negative-input.json": "24b97177e8f2dbc16be48e245df4054173b564175c103cf0547058d8a82299b6",
+      "negative-stderr.json": "36f68928b5ef869e1ae8bb1f2f7b4b899802e9ea8ca55e97ce50dd0297528fa9",
+      "scene.json": "6542c6916ae7d1a44b97829e15d7daa402067f5e910be03fa8bc36060b7c984c",
+      "scene.svg": "3cb9a105f16684a0b40a650d321fb33566a5de271f106f7a189662ab8091715e",
+      "scene.txt": "e18618b148e5e2f4663b8ccdecedc9ab7fe67d17ee86b10ae7e923013d9d9459",
+      "source.json": "90c6db1ab97218686638f482a3000fc0288fbeb7448470c7e76336624dac9c43"
+    },
+    "canonical_packs_promoted": 0,
+    "consumer_runtime_qualified": false,
+    "edges_checked": 8,
+    "expected_node_counts": {
+      "db-identified": [
+        8,
+        2,
+        10
+      ],
+      "db-records-excluded": [
+        3
+      ],
+      "db-removed": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "db-reports-assessed": [
+        4
+      ],
+      "db-reports-excluded": [
+        2,
+        1,
+        1
+      ],
+      "db-reports-not-retrieved": [
+        1
+      ],
+      "db-reports-sought": [
+        5
+      ],
+      "db-screened": [
+        8
+      ],
+      "new-included": [
+        1,
+        2
+      ]
+    },
+    "native_cli_sha256": "847da9ec9ec6c6e079e1882362dc72e34793ce80b94bdf372bae30d005e2bab9",
+    "negative": {
+      "diagnostic_codes": [
+        "SF-PRISMA-010",
+        "SF-PRISMA-011"
+      ],
+      "output_created": false,
+      "returncode": 1
+    },
+    "observed_node_counts": {
+      "aria_label": {
+        "db-identified": [
+          8,
+          2,
+          10
+        ],
+        "db-records-excluded": [
+          3
+        ],
+        "db-removed": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "db-reports-assessed": [
+          4
+        ],
+        "db-reports-excluded": [
+          2,
+          1,
+          1
+        ],
+        "db-reports-not-retrieved": [
+          1
+        ],
+        "db-reports-sought": [
+          5
+        ],
+        "db-screened": [
+          8
+        ],
+        "new-included": [
+          1,
+          2
+        ]
+      },
+      "label": {
+        "db-identified": [
+          8,
+          2,
+          10
+        ],
+        "db-records-excluded": [
+          3
+        ],
+        "db-removed": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "db-reports-assessed": [
+          4
+        ],
+        "db-reports-excluded": [
+          2,
+          1,
+          1
+        ],
+        "db-reports-not-retrieved": [
+          1
+        ],
+        "db-reports-sought": [
+          5
+        ],
+        "db-screened": [
+          8
+        ],
+        "new-included": [
+          1,
+          2
+        ]
+      }
+    },
+    "pins": {
+      "Cargo.lock": "a7b31cdb486177ad7f74b5ff3c98bd6c56ad0952722d60e23b4c1c65d3b66dd6",
+      "recipes/prisma-2020/new-databases-registers.json": "537bd6458fc2583e3e1990156f9a2878c451a52cba098a34e6e2af6b2283bb32",
+      "rust-toolchain.toml": "d4580150cd6aec323fffc3d1b193cbbf262855081a3e1fb330c18b7ba8a98dff",
+      "schemas/prisma-flow.v1.schema.json": "69d366a8c73ea8db9b5e1ac4e914e8898c205d7fba7813a306260f9b9268ce89",
+      "schemas/scene-graph.v1.schema.json": "593f3fe0f426ad00d739ae4d5b64cc7e69002417a3c61902da5d4fe86f9bb4d0",
+      "scripts/qualify_searchright_exchange.py": "b26cfcf689c3135a0b68d49626915d57ccaa83575eee2402d088456283e65db9",
+      "tests/fixtures/searchright-exchange/complete-flow.json": "90c6db1ab97218686638f482a3000fc0288fbeb7448470c7e76336624dac9c43",
+      "tests/fixtures/searchright-exchange/flow.schema.json": "541c777d68190cf31def9b7f890611bb1b3afc9b474853bab417547910d4e332",
+      "tests/native_searchright_conservation.py": "aac58a0c3223a584e9fc151795d27419a3e736761874fb95ddb7475f9f511e8a"
+    },
+    "reading_order": [
+      "db-identified",
+      "db-removed",
+      "db-screened",
+      "db-records-excluded",
+      "db-reports-sought",
+      "db-reports-not-retrieved",
+      "db-reports-assessed",
+      "db-reports-excluded",
+      "new-included"
+    ],
+    "scope": "synthetic_offline_native_conservation_only"
+  },
+  "native_receipt_sha256": "acb3f2520a85d130982b7beb5b3af6f6e924bc45711c65431d609f2e0557e8c5",
+  "pr": 199,
+  "receiving_revision": "930ae661ebecd826f4c4108d983116adf83fbce9",
+  "receiving_verification": {
+    "archive_sha256": "14f7af7f1d8a107d7b631b9d33e47effa216b0e1e3b9d3219ab26a03e005f6a4",
+    "artifact_hashes_verified": 8,
+    "artifact_id": 15300884572,
+    "artifact_name": "coverage-python-930ae661ebecd826f4c4108d983116adf83fbce9",
+    "dependency_inputs_modified": 0,
+    "dependency_inventory_receipts": 10,
+    "dependency_inventory_run_id": 46239565185,
+    "job_id": 141273070622,
+    "native_artifacts_identical_to_candidate": true,
+    "native_cli_identical_to_candidate": true,
+    "native_conservation_tests_passed": 1,
+    "native_receipt_sha256": "acb3f2520a85d130982b7beb5b3af6f6e924bc45711c65431d609f2e0557e8c5",
+    "offline_security_observation": "queued; no completed detector evidence",
+    "offline_security_run_id": 46239565451,
+    "privacy_coverage_complete": true,
+    "privacy_findings": 0,
+    "privacy_run_id": 46239565209,
+    "python_combined_coverage_percent": 91.28823608678076,
+    "python_regressions_passed": 977,
+    "python_regressions_skipped": 3,
+    "required_contexts_succeeded": 7,
+    "revision": "930ae661ebecd826f4c4108d983116adf83fbce9",
+    "run_id": 46239565183,
+    "source_code_contract_pins_verified": 9
+  },
+  "run_id": 45913432578,
+  "scope": "synthetic_offline_native_conservation_only",
+  "tested_and_receiving_tree": "7ca53ee407f7a95ff6a8f9daaa75e3982b24f426",
+  "tested_merge_revision": "7f4bcc6494e62f464ea1fbee0a90f42fd242bc07",
+  "verification": {
+    "archive_digest_matches_github_metadata": true,
+    "artifact_hashes_verified": 8,
+    "automated_review_findings": 0,
+    "branch_pruned": true,
+    "commit_txt_matches_tested_merge": true,
+    "exact_head_automated_review_comment_id": 7205949592,
+    "native_conservation_tests_passed": 1,
+    "python_combined_coverage_percent": 91.28823608678076,
+    "python_regressions_passed": 977,
+    "python_regressions_skipped": 3,
+    "required_contexts_succeeded": 7,
+    "source_code_contract_pins_verified": 9,
+    "unresolved_review_threads": 0
+  }
+}

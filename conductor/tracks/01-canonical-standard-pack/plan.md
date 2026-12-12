@@ -429,3 +429,83 @@ checkpoint/graph comparisons and independent references.
 T01.060-062: seven source-corroborated PRISMA conditional subclauses retain all 42 parent requirements. Eighteen named OBI/COB/STATO assertions are isolated by source context. Independent interpretation, typed costing mappings and family sampling remain held. E15-E17 and E21 supplement the single integrated publication.
 
 Conditional-scope audit (T01.061, T01.063 / #158): [source-bound development receipt](../../../docs/research/conditional-scope-audit-20261126.md) verifies the seven candidate anchors and all 42 retained parents; the same meta-analysis trigger does not discharge methods and results together. Exhaustive synthetic fact-state checks preserve unknown and conflict. Independent predicate interpretation and other families remain held.
+
+Model-placement development replay (26 November; #158): T01.063–064 remain open. See [receipt and executable replay](../../../research/model-placement/replay.md). Historical inference receipts joined by exact fixture/candidate IDs; matched request-count routing and equal candidate-budget evidence escalation are exploratory. No scientific admission or model replacement.
+
+T01.064: fresh two-pool MiniLM inference completed in run 45796791489; both arms lost top-five recall versus their own pool. Keep incumbent candidate generation; see replay receipt. No independent scientific qualification.
+
+T01.064/T05.063 shared recall coordination under #158: see [shared missed-match audit and receipt convention](../../../research/model-placement/replay.md#shared-missed-match-coordination-and-bounded-audit--26-november). Existing #183/#185 lane owns joins and failure accounting only; Layout, Offline, Orthogonal and model/framing owners retain their branches and adjudication duties. Bounded 125-positive editorial audit executed; Qwen+BGE pool 104/125 vs BGE 97/125, at review 93 vs 87; all-31 oracle 125/125. Source/evidence/decision unknown, zero independently qualified new families from #188. No scientific acceptance; next dependency source/anchor/independent label lock and downstream receipts on identical opaque IDs. Preserve negative MiniLM and synthetic heading controls, no new registry.
+
+T01.064/T05.063 #158: [shared handoff import and ID convention](../../../research/model-placement/replay.md#shared-audit-handoffs--imported-actual-stage-evidence) reconciles #187 receiving main, verified E9/E10/E11/Offline and source-intake receipts. 1,254 arm-specific rows across 175 distinct editorial/synthetic units (separate denominators), nine unexecuted PRISMA proposals and five acquisition holds. Zero independent positives. Common pool misses 18, ten within ranks 11–15 of either dense arm, four lexical-union candidates at ten. Exact source-file checkout replay is opt-in, no model acquisition. Continue only the shared join; next dependency independently locked source/anchor and positive reference handoff. No acceptance change.
+
+T01.064/T05.063 #158: [verified hosted recall reproduction and locked stage join](../../../research/model-placement/replay.md#full-checkout-reproduction-and-locked-stage-handoff--26-november). Full-file checkout replay 45802682924 succeeded; all retained metrics and 1186 common rows identical; #189 adds 68 observed span outcomes without new reference units. Twelve local focused tests passed, fail-closed same-lock owner/arm/stage, rank and bundle/referral handling. Source-intake checkpoint 45802629341: 200 deferred, 4 held, 1 observed unreconciled; no qualified independent ledger. Retain T01.052/T05.049 and #95/#111/#158; existing #30 offline runner prerequisite. No new schema, registry, source or model promotion. Next dependency the actual owner-supplied blinded source/anchor reference lock and matched downstream receipts. New exact-head protected checks remain required.
+
+### Evidence-action replay development (26 November)
+
+T01.064 / #158: [bounded evidence-action replay](../../../docs/research/evidence-action-replay-20261126.md)
+retains the original 36 synthetic pairs, 324 executed acquisition transitions and
+matched acquisition/referral comparison. Rule 18/24; forecast 16/24; imagined critic
+18/24; observed critic 15/24. All zero false equivalences, six referrals without
+review outcomes. No incremental value demonstrated; keep all existing independent
+source/reference/scientific holds. See [compact receipt](evidence-action-replay-v1.json).
+
+Evidence-deficit follow-up (T01.063–064 / #158): [retained decision replay](../../../docs/research/evidence-deficit-replay-20261126.md) recovered four missed equivalents using four targeted cached semantic actions. Learned allocation recovered one; fixed recovered none. Four separate formal controls expose three lexical false equivalences; keep equivalence safety and independent scientific gates held.
+
+Evidence verification v3 (T01.063–064 / #158): [finite equivalence gate and paired fresh inference protocol](../../../docs/research/evidence-verification-v3-20261126.md). Three invalid formal equivalences withheld, one genuine verified; 22 focused tests passed locally. Retain full state-specific neural, reranking and proof outcomes; no production or reference promotion.
+
+Exhaustive finite grammar oracle: 36 expressions, 1,296 ordered pairs, all 23 focused tests passed. Fresh inference run [45797316771](https://github.com/edithatogo/standards_check/actions/runs/45797316771) queued on the reconciled E9 base; no fresh model evidence or scientific promotion.
+
+Fresh evidence verification: [hosted receipt](evidence-verification-v3-receipt.json) verifies run 45797316771. Neural reranking added no complete pairs; complete-evidence strict NLI 20/24, strict proof gate 12/24 (eight true equivalences withheld). Formal oracle 4/4, lexical three false equivalences; retain null and negative outcomes. Source-scope audit coordinated with #180; #188 retains independent-family intake. No gate closure.
+
+Evidence coverage follow-up (T01.063–064 / #158): [diagnostic receipt](evidence-replay-diagnostics-v1.json) finds four missing fragments outside the pool, redundant acquisition and a 19/24 to 20/24 gain for both rankers from novelty filtering. Prioritize structural closure and candidate recall before learned reranking; measure source-anchored counterexample utility and correlated model errors. Coordinate scale census with #188. No reference promotion.
+
+T01.063–064 / #158: [factorial placement and order development](../../../docs/research/pipeline-factorial-placement-20261126.md), [case-level receipt](evidence-factorial-v1.json) and [proposed six-factor screen](pipeline-factorial-screening-v1.json). All eight acquisition cells and 16 legal orders executed; the third action adds calls without completeness/decision gain. Separate observed semantic/proof interaction. Prioritize source-bound placement, full or constrained factorial, then adaptive routing only after independent reference qualification. No scientific or production gate closure.
+
+T01.063–064 / #158: [fair factorial redesign](../../../docs/research/factorial-fairness-20261126.md), [full 64-cell plan](pipeline-factorial-full-v2.json) and [observed receipt](factorial-fairness-v2-receipt.json). Equal novel-candidate/fragment budgets; explicit pool recall, coverage match, Bayesian family effects and predictive comparisons. Full valid factorial default, 46,080 historical directory slots held rather than fabricated. Coordinate #188 and shared locked join; no promotion.
+
+T01.064 / #158: [offline policy comparison](../../../docs/research/evidence-policy-20261126.md) reuses actual transitions with feasible action masks and invariant proof gate. One-call learned gain one case; at two calls rule reaches hindsight ceiling; adaptive rule 29 calls vs oracle 23. No larger RL framework until measured residual gap on qualified common inputs. Retain full factorial and source/reference holds.
+
+T01.064 / #158: [post-hoc parent-first comparator](evidence-policy-parent-first-v1-receipt.json) reaches 23 complete and 14 gated correct in 24 calls, no reranking, versus 29 calls for the earlier adaptive rule. Synthetic parent completeness is guaranteed by fixture construction; retain real-source qualification and no promotion. Original report unchanged.
+
+T01.052–053 / #158 (E4/E6): [catalogue enrichment v1](../../../docs/research/catalogue-enrichment-20261126.md), [hash-bound receipt](../../../research/catalogue/catalogue-enrichment-v1-receipt.json). Executed 720-entry historical census, 41 selected MeSH descriptors, 219 dictionary-matched titles, 120 additional ancestor associations, 40 unverified category suggestions; 42 admitted PRISMA requirements retained, 10 with direct mentions. Five focused tests and deterministic repeat passed locally. No scope, equivalence, rights or independent reference promotion. Freeze ontology releases and qualify semantic roles before comparing neural extraction/linking and graph increment. Coordinate #180/#188/#191/#192 and the existing factorial plan.
+
+T01.052/053/064 / #111/#158: [catalogue vector, crosswalk and tool-selection study](../../../docs/research/catalogue-vector-selection-20261126.md) extends #193. Executed 12 catalogue-title configurations, prevalence control, 826 cross-facet co-occurrences, provisional MeSH coverage and descriptive Pareto; exact primary-paper citation pilot, no exhaustive network. Preserve #191 provider and #188 reference ownership; feed #192 versioned supplement; no fresh neural inference or scientific promotion. Next qualify role-aware spans and crossed dense/sparse representations on common independently locked inputs.
+
+
+T01.025/031/052/053/064 / #111/#95/#158: [bibliographic recovery and Searchright consumer](../../source-reconciliation/bibliographic-recovery-20261126.md).
+All 720 historical IDs retained; 49/76 missing IDs and 37/56 incomplete
+lookups expose literal link identifier candidates, no newly qualified
+source. Pinned Searchright main and unmerged #844 source/method/policy
+crosswalk, metadata-only exact work export and opt-in bounded canary;
+upstream security/privacy failures hold actual Rust dependency/execution.
+Use existing acquisition owner #188, #183 locked join, no parallel
+registry or duplicate provider runtime. Extend the existing retrospective
+skill with a bounded evidence-led improvement cycle and explicit stopping
+conditions. Independent family lock, citation/impact coverage and all
+scientific/production acceptance remain open.
+
+
+T01.025/031/052/053/064 #111/#95/#158: [persistent gap audit and
+Searchright-first workflow](../../source-reconciliation/bibliographic-recovery-20261126.md#persistent-missing-checklist-audit-and-searchright-first-migration).
+720 IDs, 708 unchanged, 122 persistent unresolved; 132 current gaps.
+Prior hosted canary 11 requests, six exact DOI observations (three works),
+one exact PMID, two timeouts, two title-no-match. 886 schema-validated
+native strategies for 106 current IDs, 26 non-search routes, 11 prior
+attempts excluded. Default Searchright plan and actual qualified compiler
+adapter; legacy only explicit comparator. 15 local tests passed.
+Runtime/live authority held upstream H-002/security/privacy; no actual
+compiler or native live result, no qualified reference lock. Keep #188
+source owner, #183 locked join, existing gates and no new registry.
+
+T01.025/031/052/053/064 #111/#95/#158: native Searchright planning replay
+45821391956/artifact 15117882759 verified; all 886 strategies and 122
+persistent gaps reproduce byte-exactly. Of persistent lookups, 43
+provider_request_failed and four circuit-breaker deferred; 75 missing
+identifiers. New bounded marginal-coverage selector plans nine distinct
+persistent IDs vs seven at eight slots, two/provider in both; three
+local tests passed, fresh hosted checks required. This is planning,
+not successful search. Existing native compile/live authority and
+upstream security holds remain. #185 receiving tree verified, current
+catalogue enrichment/vector work retained. No duplicate owner or
+registry; source qualification #188, independent labels and same-ID
+analysis still held.
