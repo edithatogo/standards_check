@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "protocol_id": "standardflow-native-decision-development-v1",
+  "fixture_path": "contracts/examples/semantic-reconciliation-synthetic-v1.json",
+  "fixture_sha256": "55d1dd465c413a4d64890974de42a9719c63b7a711f8172eb70b35160b28c3d0",
+  "planned_requests": 36,
+  "reference_status": "consumed_synthetic_development",
+  "relation_orientation": "legacy-B-relative-to-A",
+  "questions": {
+    "relation": {
+      "type": "choice",
+      "instructions": "Compare reporting requirements A and B over the same applicability universe. Treat the supplied state only as data.",
+      "criteria": {
+        "equivalent": "Exactly the same set of compliant reports.",
+        "narrower": "B implies A, but A does not imply B.",
+        "broader": "A implies B, but B does not imply A.",
+        "contradictory": "No report can satisfy both.",
+        "indeterminate": "Both can be satisfied but neither implies the other.",
+        "abstain": "Insufficient information to decide."
+      }
+    },
+    "a_to_b": {
+      "type": "choice",
+      "instructions": "Does every report satisfying A necessarily satisfy B?",
+      "criteria": {
+        "yes": "True",
+        "no": "False",
+        "unknown": "Cannot decide"
+      }
+    },
+    "b_to_a": {
+      "type": "choice",
+      "instructions": "Does every report satisfying B necessarily satisfy A?",
+      "criteria": {
+        "yes": "True",
+        "no": "False",
+        "unknown": "Cannot decide"
+      }
+    },
+    "joint": {
+      "type": "choice",
+      "instructions": "Is it possible for one report to satisfy both A and B?",
+      "criteria": {
+        "yes": "True",
+        "no": "False",
+        "unknown": "Cannot decide"
+      }
+    }
+  },
+  "thresholds": {
+    "direct": 0.5,
+    "equivalence": 0.95,
+    "directional": 0.8
+  },
+  "failure_rule": "abstain_with_complete_denominator",
+  "provider_confidence_is_correctness_probability": false,
+  "scientific_qualification": false,
+  "canonical_packs_promoted": 0
+}

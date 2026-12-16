@@ -97,6 +97,11 @@ implementation revision. See [verification](verification.md) and [metadata](meta
 See [current programme receipt](../01-canonical-standard-pack/representation-programme-20261124.md)
 and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md).
 
+T05.026/T05.037 / #31 (16 December 2026): the
+[pinned alint bootstrap repair](alint-bootstrap-20261216.md) retains the existing
+release and checks after the upstream repository move. Local installer, lint and
+failure-path regressions passed; hosted acceptance remains revision-specific.
+
 ## 25 November: repository maturity programme
 
 - [x] **T05.037** ([#31](https://github.com/edithatogo/standards_check/issues/31)) Enforce qualified formatting, static lint, typing, security lint and author-prose checks through required CI and local hooks; evaluate dead-code analysis and record its findings and gate decision.
@@ -106,6 +111,8 @@ and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md
 - [ ] **T05.041** ([#162](https://github.com/edithatogo/standards_check/issues/162)) Qualify the reviewed dataset release manifest before any Hugging Face upload, including hashes, export permission, privacy and benchmark exposure.
 - [ ] **T05.042** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Complete native fuzz execution and targeted mutation evidence using existing lanes, retaining every failure and declared budget.
 - [ ] **T05.043** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Qualify maintained dependency hash closure, actual offline scanning and protected updater handover; preserve the security-fixed Scorecard pin during upstream failure.
+  The [Qodana integration receipt](qodana-20261130.md) records the supplemental
+  tracked-source scan; offline-runner and protected integration gates remain open.
 - [ ] **T05.044** ([#30](https://github.com/edithatogo/standards_check/issues/30)) Prepare versioned technical-preview release assets with reproducibility, artifact SBOM, provenance/signatures and actual consumer evidence before public release.
 - [ ] **T05.045** ([#123](https://github.com/edithatogo/standards_check/issues/123)) Qualify live website state/import/export/accessibility; adopt a new site framework only for a measured unmet documentation requirement.
 - [ ] **T05.046** ([#158](https://github.com/edithatogo/standards_check/issues/158)) Complete the prospective publication evidence bundle and venue-policy checks before preprint or manuscript submission.
@@ -203,3 +210,66 @@ Codecov patch failure (57.02% vs 90%). Eight new local tests cover the runner
 at 99% branch-inclusive module coverage; protected replay still required.
 Reconcile #183–185 with #182 before integration; do not conflate their
 synthetic and retained-replay comparators with independent scientific results.
+
+### Evidence-action replay development (26 November)
+
+T05.048, T05.063 / #158: [replay development result](../../../docs/research/evidence-action-replay-20261126.md)
+compares action forecasting and fitted critics against the fixed retrieval rule.
+Six focused extracted-module tests passed; no full checkout or protected qualification.
+Retain negative results and actual referral workload; no review resolutions credited.
+Independent reference, source rights, scientific and publication gates stay open.
+
+Evidence-deficit follow-up (T05.048/063 / #158): [replay receipt](../01-canonical-standard-pack/evidence-deficit-replay-v2.json) retains initial hosted policy/patch failure, local focused coverage repair, resource counts and formal counterexamples. Keep hosted checks, fresh partial/complete neural evaluation, reference and rights qualification open. No promotion.
+
+Evidence verification v3 (T05.048/063 / #158): [protocol and qualification record](../../../docs/research/evidence-verification-v3-20261126.md). Prior PR #184 head 53006835 passed Assurance 45793663091 and Codecov; new exact-head checks remain separate. Fresh inference explicitly labelled, finite proof limited to synthetic grammar, no scientific or operational gate closure.
+
+Additional independent bitmask oracle covers every ordered pair in the bounded grammar (1,296); 23 focused tests passed. Fresh inference run 45797316771 queued. Exact final-head checks and independent source/reference gates remain open.
+
+Fresh inference artifact 15106112148 verified (run 45797316771); [paired outcome receipt](../01-canonical-standard-pack/evidence-verification-v3-receipt.json) retains 496 NLI calls, 141 reranking calls, coverage loss and negative findings. Pinned formatter blob matched actual executed source; final-head protected checks remain outstanding. No promotion.
+
+T05.048/063: [evidence coverage diagnostic](../01-canonical-standard-pack/evidence-replay-diagnostics-v1.json) preserves rank-placement and novelty ablations and common-mode neural errors. Three focused local tests passed; final-head hosted qualification pending. No new inference or scientific gate closure.
+
+T05.048/063 / #158: [factorial design and receipt](../../../docs/research/pipeline-factorial-placement-20261126.md) retains six focused passing tests, 48 extracted-module tests, paired order effects, order-averaged interaction contrasts and proof coverage cost. Proposed 32-run resolution-VI matrix has rank 22, no corpus-scale execution. Current exact-head qualification, family-level reference and resource freeze remain held.
+
+T05.048/063 / #158: [fair factorial protocol](../../../docs/research/factorial-fairness-20261126.md) retains actual matched-budget and matched-coverage outcomes; no XGBoost advantage, Bayesian arm mean Brier and hierarchical log-loss baseline. Verified original hosted replay and exact formatter diff. Seven new tests/55 extracted-module tests; new head protected CI outstanding. Full six-factor plan supersedes half-fraction preference, not historical receipt or source/reference hold.
+
+T05.048/063 / #158: [policy and harness receipt](../01-canonical-standard-pack/evidence-policy-v1-receipt.json) retains matched call/referral comparisons, explicit reward and held-out oracle, five focused tests and exact input/output pins. Fix observed I001; existing opt-in workflow now records both diagnostics and exact replay digest. No weakening of required checks or scientific admission.
+
+T05.048/063 / #158: [parent-first diagnostic](../../../docs/research/evidence-policy-20261126.md#parent-first-diagnostic-follow-up-post-hoc) retains six focused and 61 overlay tests, original policy results and formal gate. Post-hoc synthetic only; keep exact-head and independent-family gates open.
+
+
+Model-placement development (26 November; #158; T05.063 remains open): [synthetic compact/geometry placement receipt](../../../research/model-placement/synthetic.md) complements #182 and #183. Two local focused tests passed; six template families, eight placements including graph, tagging, atom decisions, learned reranking and typed verification. No independent validation, runtime admission or model promotion. Preserve negative results and ceiling effects; per-arm resource and rights-cleared references remain held.
+
+T05.063: E10 operator completion and E11 heading-text/fixed-pool replay now executed on hash-bound hosted receipts. Neither supports adding a learned tagger or mandatory graph propagation. See synthetic placement receipt; retain independent-reference and source gates.
+
+T05.063 #158: #185 reconciled with #187 receiving main; retain unchanged synthetic controls, all negative observations, and the [single shared audit/locked stage join in #183](https://github.com/edithatogo/standards_check/blob/2cedd83859a3e697a8bfc1b8c3ebf951b2d14637/research/model-placement/replay.md#full-checkout-reproduction-and-locked-stage-handoff--26-november). Full checkout replay verified; #189 receipts joined without duplicate positives. Twelve focused local coordinator tests passed; independent source/reference qualification and matched case-level evidence and decision receipts remain held, with #188/#95/#111 and T05.049. Offline security #30 remains a separate execution hold. No second audit or acceptance claim; exact-head protected checks required.
+
+
+T05.063 #158: shared audit #183 protected integration verified at receiving main
+413626c44da6d5d5faaa19a60f4d7ae0751f1fb7 (tree equal to tested head), extended
+hosted audit 45804985347 passed, 1254 observations/175 distinct editorial or
+synthetic units, zero independent positives. #185 reconciles that receiving main
+with unchanged experimental source/test blobs. Fresh exact-head checks required.
+Layout #188 structural artifact 15109287625 recovers 95 printed IDs but CONSORT
+item 26 mismatch, unresolved non-body/numbering/issuer identity and family
+independence hold; no qualified lock. Keep #95/#111/T05.049 and #30 open.
+No new owner, registry, canonical promotion, or adoption.
+
+
+T05.063/T01.064 #158: [corpus-wide coverage and corrected measurement](../../../research/model-placement/synthetic.md#corpus-wide-coverage-and-incremental-research-priorities).
+All 720 catalogue identities retained; 411 have an observed source candidate
+route, 309 do not; 70/76 missing identifiers nevertheless have source-link
+candidates. One canonical pack, 35/42 items declare multiple evidence kinds.
+All 106 costing queries/125 known positives: fusion pool 104 vs 97 at ten,
+115 vs 110 at 15, 119 vs 118 at 20. Prefer source qualification, matched-budget
+depth/evidence allocation, exact clause/heading controls and conditional
+family-disjoint fine-tuning only after independent residuals justify it.
+Preserve negative results, overlapping/sparse strata and held source identities.
+Review correction: #185 geometry metric measures co-extraction, not qualifier
+linkage; 11 local tests pass, exact regenerated scoring PDF matches historical
+receipt. Keep #182's distinct linkage endpoint. No independent reference lock,
+no adoption, no new registry or gate change; #95/#111/#188/T05.049 remain open.
+
+#185 receiving reconciliation: main d8384d5a incorporates #184 and #186; append-only Track 05 additions conserved from both branches. All prior experimental and corrected source/test blobs unchanged. Exact corrected predecessor ad2d9840 passed all seven required contexts, CodeQL and patch/component coverage; fresh checks required on receiving head. Protected auto-merge retained.
+
+#185 receiving reconciliation: preserve #190's parent-first policy result at main 2d011db1 and the corrected co-extraction controls. Exact scientific holds unchanged; protected auto-merge and fresh checks required.
