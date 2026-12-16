@@ -280,3 +280,15 @@ The [first content-addressed results supplement](../../research/publication/resu
 ## Additive catalogue supplement
 
 [Snapshot 2](../../research/publication/catalogue-addendum-v2.md) retains 74 inputs and 3,087 projected records, including the original 2,317 comparison rows. It documents the executed catalogue vector and classifier studies, role-cue diagnostic, typed MeSH/DoCO/DEO candidate crosswalk and failed first neural attempt. Original protocol, inputs-v1, snapshot 1 and all scientific holds remain unchanged.
+
+
+## Integration maintenance — 17 December 2026
+
+PR #192 is reconciled with main fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b.
+The five focused snapshot and structural-recovery tests pass locally on
+Python 3.12.16. Versioned manifest bytes, immutable prior snapshot receipts,
+restricted-input references and the original negative results are retained.
+Empty trailing TSV columns are intentional data fields; do not trim them to
+satisfy a generic whitespace diagnostic. Full fresh protected checks remain
+required. This is integration maintenance, not a new evidence snapshot,
+source-rights clearance, independent scientific reference or public release.

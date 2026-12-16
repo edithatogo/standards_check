@@ -1,0 +1,345 @@
+{
+  "scope": "offline_upstream_draft4_schema_execution_only",
+  "format_validation": "not_executed; URI/date-time and CEDAR-specific IRI behavior unqualified",
+  "runtime": {
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0"
+  },
+  "manifest_sha256": "6c4baf2666dd37c04210c0fd5b86add12d41765736d17fceda4ba5529af7d232",
+  "test_sha256": "444d0f267f1d8ab8a66b3b452ca074486d73187810226318c6e948e4c8c81a53",
+  "native_pack_fixture_sha256": "35b002ec581d56294ba502674b3f4505f813bfe5e958309630329801d70b6d50",
+  "observations": [
+    {
+      "case": "cedar-control",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-missing-context",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [],
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "case": "cedar-wrong-schema-version",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "schema:schemaVersion"
+          ],
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "case": "cedar-wrong-context-namespace",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "@context",
+            "schema"
+          ],
+          "keyword": "enum"
+        }
+      ]
+    },
+    {
+      "case": "cedar-nonstring-ui-order",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "_ui",
+            "order",
+            0
+          ],
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "case": "cedar-uri-format-unchecked",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-nonstring-annotation",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "_annotations",
+            "https://example.invalid/evidence-status"
+          ],
+          "keyword": "oneOf"
+        }
+      ]
+    },
+    {
+      "case": "cedar-changed-held-annotation",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-dropped-held-annotation",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-unbound-ui-order",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-extra-companion",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-companion-wrong-type",
+      "model": "cedar",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "cedar-native-pack-is-not-template",
+      "model": "cedar",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "case": "mircat-control",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-missing-process",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [],
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "case": "mircat-empty-process",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "process"
+          ],
+          "keyword": "minLength"
+        }
+      ]
+    },
+    {
+      "case": "mircat-controls-wrong-type",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "controls"
+          ],
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "case": "mircat-control-item-wrong-type",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "controls",
+            0
+          ],
+          "keyword": "type"
+        }
+      ]
+    },
+    {
+      "case": "mircat-empty-controls",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-xref-missing-id",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [
+            "xref",
+            "primaryRef"
+          ],
+          "keyword": "required"
+        }
+      ]
+    },
+    {
+      "case": "mircat-uri-format-unchecked",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-extra-companion",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-companion-wrong-type",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-companion-changed-held-status",
+      "model": "mircat",
+      "expected_schema_acceptance": true,
+      "observed_schema_acceptance": true,
+      "errors": []
+    },
+    {
+      "case": "mircat-native-pack-is-not-project",
+      "model": "mircat",
+      "expected_schema_acceptance": false,
+      "observed_schema_acceptance": false,
+      "errors": [
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        },
+        {
+          "path": [],
+          "keyword": "required"
+        }
+      ]
+    }
+  ],
+  "native_services_executed": false,
+  "round_trip_qualified": false,
+  "canonical_packs_promoted": 0
+}
