@@ -303,6 +303,11 @@ def main():
     )
     parser.add_argument("--max-requests", type=int, required=True)
     args = parser.parse_args()
+    if args.model in BASETEN_DECISION_MODELS:
+        raise SystemExit(
+            "requested decision trials require free public runners only; "
+            "Baseten hosted execution is held"
+        )
     if args.model in DECISION_CHECKPOINTS:
         if not args.plan_only:
             raise SystemExit("native candidate requires runtime qualification; use --plan-only")
