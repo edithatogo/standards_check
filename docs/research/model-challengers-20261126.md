@@ -520,5 +520,8 @@ the exact source file hashes, retains failures and preserves all existing
 scientific and canonical-pack holds. This software increment includes synthetic
 response fixtures for contract regressions; those fixtures are not observed
 model results. No actual Mammoth, Elephant or Nemotron inference was performed
-for this change. Local execution became unavailable during development, so
-hosted CI on the published revision supplies the new integration-test result.
+for this change. The initial environment interruption prevented local execution.
+After recovery, 43 focused native, hosted and bootstrap regressions passed on
+Python 3.12.16 using the pinned shared source. The independent review's omitted
+error-normalization case first failed, then passed after correction. Ruff lint,
+format and diff checks passed; the full suite remains a hosted receiving gate.

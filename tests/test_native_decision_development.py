@@ -101,11 +101,14 @@ def test_request_order_changes_digest_and_cannot_change_frozen_trial():
         native.evaluate_saved(ROOT, native.encode_json(changed), native.encode_json(run))
 
 
-def test_saved_evaluation_keeps_errors_and_never_uses_provider_confidence_as_correctness():
+@pytest.mark.parametrize("normalization_present", [False, True])
+def test_saved_evaluation_keeps_errors_and_never_uses_provider_confidence_as_correctness(normalization_present):
     bundle, raw, run = prepared()
     run["records"][0].update(
         status="error", response=None, normalized=None, error="transport_error",
     )
+    if not normalization_present:
+        del run["records"][0]["normalized"]
     result = native.evaluate_saved(ROOT, raw, native.encode_json(run))
     assert result["new_requests"] == 0
     assert result["inference_executed"] is False

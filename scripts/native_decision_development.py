@@ -85,12 +85,12 @@ def evaluate_saved(root, bundle_bytes, run_bytes):
     errors = 0
     for record in run["records"]:
         case_id = record["case_id"]
-        normalized = record["normalized"]
         if record["status"] == "error":
             errors += 1
             direct[case_id] = directional[case_id] = "abstain"
             answers, usage = None, {}
         else:
+            normalized = record["normalized"]
             direct[case_id], directional[case_id], _ = lfm.decision_vote(normalized)
             answers, usage = normalized["answers"], normalized["usage"]
         records.append(
