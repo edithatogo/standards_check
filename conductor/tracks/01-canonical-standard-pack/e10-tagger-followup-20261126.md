@@ -111,3 +111,14 @@ prior local receipt for all three arms. Addressed hosted Ruff-format finding
 in run 45803120923, job 139853520573 by wrapping the reported call. No changed
 labels, weights, scoring, or independent scientific evidence. Full hosted
 exact-head qualification still required.
+
+
+## Current-main integration check — 17 December 2026
+
+Reconcile main fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b without changing
+extractor, fixture, source/model pins, scoring or retained negative results.
+The local 16-test extractive/follow-up suite passes on Python 3.12.16.
+Historical green checks and cancelled optional offline-security runs are
+separate from fresh protected integration evidence. The seven required
+contexts must pass on the refreshed branch and strict base protection remains
+in force. Scientific, independent-reference and source-rights gates remain.

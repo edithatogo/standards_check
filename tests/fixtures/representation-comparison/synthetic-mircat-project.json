@@ -1,0 +1,16 @@
+{
+  "ID": "fixture:project-1",
+  "title": "Synthetic project",
+  "process": "Synthetic process",
+  "effect": "Synthetic effect",
+  "controls": [
+    "Synthetic negative control"
+  ],
+  "xref": {
+    "primaryRef": {
+      "db": "Synthetic vocabulary",
+      "ID": "fixture:term-1",
+      "version": "0.1.0"
+    }
+  }
+}

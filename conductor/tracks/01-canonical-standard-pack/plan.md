@@ -461,3 +461,99 @@ T01.063–064 / #158: [fair factorial redesign](../../../docs/research/factorial
 T01.064 / #158: [offline policy comparison](../../../docs/research/evidence-policy-20261126.md) reuses actual transitions with feasible action masks and invariant proof gate. One-call learned gain one case; at two calls rule reaches hindsight ceiling; adaptive rule 29 calls vs oracle 23. No larger RL framework until measured residual gap on qualified common inputs. Retain full factorial and source/reference holds.
 
 T01.064 / #158: [post-hoc parent-first comparator](evidence-policy-parent-first-v1-receipt.json) reaches 23 complete and 14 gated correct in 24 calls, no reranking, versus 29 calls for the earlier adaptive rule. Synthetic parent completeness is guaranteed by fixture construction; retain real-source qualification and no promotion. Original report unchanged.
+
+T01.052–053 / #158 (E4/E6): [catalogue enrichment v1](../../../docs/research/catalogue-enrichment-20261126.md), [hash-bound receipt](../../../research/catalogue/catalogue-enrichment-v1-receipt.json). Executed 720-entry historical census, 41 selected MeSH descriptors, 219 dictionary-matched titles, 120 additional ancestor associations, 40 unverified category suggestions; 42 admitted PRISMA requirements retained, 10 with direct mentions. Five focused tests and deterministic repeat passed locally. No scope, equivalence, rights or independent reference promotion. Freeze ontology releases and qualify semantic roles before comparing neural extraction/linking and graph increment. Coordinate #180/#188/#191/#192 and the existing factorial plan.
+
+T01.052/053/064 / #111/#158: [catalogue vector, crosswalk and tool-selection study](../../../docs/research/catalogue-vector-selection-20261126.md) extends #193. Executed 12 catalogue-title configurations, prevalence control, 826 cross-facet co-occurrences, provisional MeSH coverage and descriptive Pareto; exact primary-paper citation pilot, no exhaustive network. Preserve #191 provider and #188 reference ownership; feed #192 versioned supplement; no fresh neural inference or scientific promotion. Next qualify role-aware spans and crossed dense/sparse representations on common independently locked inputs.
+
+
+T01.025/031/052/053/064 / #111/#95/#158: [bibliographic recovery and Searchright consumer](../../source-reconciliation/bibliographic-recovery-20261126.md).
+All 720 historical IDs retained; 49/76 missing IDs and 37/56 incomplete
+lookups expose literal link identifier candidates, no newly qualified
+source. Pinned Searchright main and unmerged #844 source/method/policy
+crosswalk, metadata-only exact work export and opt-in bounded canary;
+upstream security/privacy failures hold actual Rust dependency/execution.
+Use existing acquisition owner #188, #183 locked join, no parallel
+registry or duplicate provider runtime. Extend the existing retrospective
+skill with a bounded evidence-led improvement cycle and explicit stopping
+conditions. Independent family lock, citation/impact coverage and all
+scientific/production acceptance remain open.
+
+
+T01.025/031/052/053/064 #111/#95/#158: [persistent gap audit and
+Searchright-first workflow](../../source-reconciliation/bibliographic-recovery-20261126.md#persistent-missing-checklist-audit-and-searchright-first-migration).
+720 IDs, 708 unchanged, 122 persistent unresolved; 132 current gaps.
+Prior hosted canary 11 requests, six exact DOI observations (three works),
+one exact PMID, two timeouts, two title-no-match. 886 schema-validated
+native strategies for 106 current IDs, 26 non-search routes, 11 prior
+attempts excluded. Default Searchright plan and actual qualified compiler
+adapter; legacy only explicit comparator. 15 local tests passed.
+Runtime/live authority held upstream H-002/security/privacy; no actual
+compiler or native live result, no qualified reference lock. Keep #188
+source owner, #183 locked join, existing gates and no new registry.
+
+T01.025/031/052/053/064 #111/#95/#158: native Searchright planning replay
+45821391956/artifact 15117882759 verified; all 886 strategies and 122
+persistent gaps reproduce byte-exactly. Of persistent lookups, 43
+provider_request_failed and four circuit-breaker deferred; 75 missing
+identifiers. New bounded marginal-coverage selector plans nine distinct
+persistent IDs vs seven at eight slots, two/provider in both; three
+local tests passed, fresh hosted checks required. This is planning,
+not successful search. Existing native compile/live authority and
+upstream security holds remain. #185 receiving tree verified, current
+catalogue enrichment/vector work retained. No duplicate owner or
+registry; source qualification #188, independent labels and same-ID
+analysis still held.
+
+T01.063–064 / #111/#158, Tracks 01/05 (16 December 2026):
+[Mammoth, Elephant and Nemotron Decision trial bindings](../../../docs/research/model-challengers-20261126.md#16-december-2026--mammoth-elephant-and-nemotron-decision-trial-bindings)
+reuse the frozen 36-case development fixture. All three pinned checkpoints
+produce offline native System One request plans; the two distinct mutable
+Baseten aliases use the existing opt-in hosted harness with its documented
+Api-Key scheme. Nine new cases reproduced absent bindings; 19 focused
+tests and the full offline Python suite pass (993 passed, three skipped,
+Python 3.12.16, hash-verified CI dependencies), based on PR #205 head
+`188df3c3afae7f055fe40c9288690c3fc7515c20`. Independent source/protocol
+review found no material issue. Hosted CI and Rust checks remain receiving
+gates; local Cargo was unavailable. Native runtime admission, actual model
+execution, independent calibration/reference and scientific gates remain
+held. No inference, credential use, canonical promotion or extra benchmark
+runtime.
+
+T01.063–064 / #111/#158 (16 December 2026):
+[native bundle export and saved-response evaluation](../../../docs/research/model-challengers-20261126.md#native-request-bundles-and-saved-response-evaluation--16-december-2026)
+reuse the frozen 36-case development experiment and pinned shared parser.
+Request order, source hashes and failed cases are retained; provider confidence
+stays separate from probabilities. Offline contract tests do not close runtime,
+independent-reference, correctness-calibration or canonical-pack admission gates.
+
+T01.063–064 / #111/#158 (16 December 2026), shared-runtime receiving pin:
+following models_lang #17, use merged source revision
+`ae72bcc2c39e2ea91319af5b11e29d69547ec987` in the existing offline CI checkout
+and reproduction commands. The prior reviewed PR head
+`d3e55e7d641e636893ffbe14d5249ab6fbd3c41f` and merged revision have the identical
+Git tree `4adecb12e4d7957de24d6479dd5b721c35e892a0`; this is a durable receiving
+reference change with no parser, fixture, protocol, model checkpoint or
+runtime behavior change. Preserve the #209 test/coverage evidence as history;
+require fresh protected checks for this pin. Rollback restores the prior exact
+source pin. Existing scientific and native-execution holds remain unchanged.
+
+T01.063–064 / #111/#158 (16 December 2026), current execution restriction:
+the [free-public-only policy](../../../docs/research/model-challengers-20261126.md#free-public-runners-only--16-december-2026)
+sets a USD 0 ceiling for the three requested decision candidates. The paid A100
+proposal is cancelled. Standard public GitHub runners support offline checks;
+anonymous public ZeroGPU is eligible only within its actual free quota and the
+existing runtime and identity gates. The two new Baseten aliases are held before
+credential or transport access, even with the former hosted opt-in flag. This
+supersedes their earlier execution permission while retaining historical evidence,
+the three offline plans and saved-response evaluation. Frozen protocols, fixtures,
+shared source pins, unrelated providers and workflow protections are unchanged.
+
+Validation from main `530d00229b755ae4a90e1cfe09d3cb3b325277bf`: all eight new
+alias rejection cases failed before the guard and passed after it. The specialist
+suite passed 27 tests; combined specialist and native offline regressions passed
+59 tests on Python 3.12.16 with the pinned shared contract. Ruff, Markdown,
+57-item index, offline Conductor and diff checks passed. The pre-change quick
+profile ran 67 tests with three optional skips, then stopped because Cargo was
+unavailable; the three Node syntax checks passed separately. Exact-head hosted
+CI remains a receiving requirement. No model inference or credential access ran.
