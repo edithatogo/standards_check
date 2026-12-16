@@ -332,3 +332,120 @@ rerun the exact source-only lane. No real-source structural observation yet
 from this job; earlier candidate PDF acquisition evidence retained.
 
 The [orthogonal task-framing record](orthogonal-task-framing-20261126.md) supersedes the pending MiniCPM and issuer-probe status: actual MiniCPM7/36 with 29 length abstentions and the two-reader main-ID/JATS receipts are recorded there, plus a fixed RRF diagnostic and new framing arms. Preserve historical reports and independent qualification holds.
+
+## 5 December 2026 — Liquid d1.3-ultra and Bison 31B paired development
+
+Tracks 01/05, #111/#158; shared maintenance qualification is separately owned
+by [repository-standards #297](https://github.com/edithatogo/repository-standards/pull/297).
+OpenRouter documents both exact requested identifiers on its Decisions API:
+[liquid/d1.3-ultra](https://openrouter.ai/liquid/d1.3-ultra) and
+[baseten/bison-1](https://openrouter.ai/baseten/bison-1), USD 0.042 and 0.10 per
+million input tokens respectively. Neither is a free route. Direct Baseten
+advertises a mutable latest alias, not an immutable release; do not substitute
+it. Bison also has [open weights](https://huggingface.co/baselabs/bison-1)
+with MIT modifications and Apache-2.0 base terms; separate local rights,
+runtime and resource qualification required. No exact Liquid downloadable
+checkpoint verified.
+
+The existing hosted specialist development CLI registers both named IDs on
+the same fixed endpoint, preserving local explicit opt-in, exact fixture
+hash, 36-request budget per arm, identity check, probability validation,
+no redirects/retries and no GitHub Actions hosted execution. Tests inject
+responses only. No credential accessed and no hosted call performed.
+Run only after separate spend/egress/terms authorization and endpoint
+compatibility canary. Bind exact requested/returned identity, actual
+provider and usage to a dated receipt; model ID is not an immutable
+checkpoint. Keep the current d1.2-ultra and d1-2B controls and both direct
+and directional framing. The historical 36 cases are consumed synthetic
+development, not an independent holdout. Compare paired gains/losses,
+false equivalence, abstention coverage, full probability distributions,
+Brier/calibration, latency and verified total costs, including failures;
+freeze a family-disjoint independent reference before any qualification.
+No routine inference, private source upload or canonical admission.
+
+The isolated local registry-excerpt regression failed for both absent
+model IDs then passed with both exact mappings (Python 3.13.5); this is
+not full module or repository testing. Exact-head fixture, integration,
+coverage, security, independent review and receiving-main gates pending.
+
+Review follow-up (5 December): correct top-level test spacing. The hosted
+OpenRouter path is explicitly alpha, not a stable contract. Before any
+paid synthetic experiment, verify current provider documentation, archive
+schema/contract digest, exact requested and returned identity, provider,
+price and data terms. Prefer a versioned stable endpoint if available;
+otherwise require explicit alpha-risk acceptance and a bounded compatibility
+canary. A changed or unknown response schema/identity holds execution and
+invalidates comparative qualification. No live calls in routine CI; no
+scientific claim from a stub. Earlier Repository health run 47490669324
+failed during runner setup (repository access blocked), not a test result.
+
+## 16 December 2026 — Mammoth, Elephant and Nemotron Decision trial bindings
+
+T01.063–064 / #111/#158, Tracks 01/05. The existing specialist development
+CLI now prepares the same 36 reference-blinded synthetic System One requests
+for three pinned checkpoint candidates. Shared model and runtime qualification
+remains owned by `models_lang` and `repository-standards`. Plans reference the
+[shared trial catalogue at revision 6282148d545656a55f91b1c610e31f6bec6339fb](https://github.com/edithatogo/models_lang/blob/6282148d545656a55f91b1c610e31f6bec6339fb/catalog/decision-trials.json).
+These are consumer bindings to the existing fixture, not another model
+runtime or an admission. Its prospective independent evaluation conditions
+remain distinct from this already-consumed 36-case development comparison.
+
+| Candidate | Source revision | Publisher terms | Native requirement |
+| --- | --- | --- | --- |
+| [Base Labs Mammoth 27B](https://huggingface.co/baselabs/mammoth-1/tree/858aab610d4d124315ebf72d2f36c5e7341f758f) | `858aab610d4d124315ebf72d2f36c5e7341f758f` | MIT AND Apache-2.0 | OneJev qev and publisher `serve.patch`; CUDA; 16,384-token input |
+| [Base Labs Elephant 9B](https://huggingface.co/baselabs/elephant-1/tree/2e80345f1e41b2c1eaff8ae2538c0ac657210c44) | `2e80345f1e41b2c1eaff8ae2538c0ac657210c44` | MIT AND Apache-2.0 | Same native decision runtime and input limit |
+| [NVIDIA Nemotron 3.5 Decision 8B BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/tree/23d5cfcfa6df559b92b1d4be81c7d980055f829e) | `23d5cfcfa6df559b92b1d4be81c7d980055f829e` | OpenMDW-1.1 | Native Decision System One server; CUDA BF16; 131,072-token model limit |
+
+The checkpoint paths use `--plan-only` and never open a transport, load code
+or weights, or claim that inference ran. Plans retain the fixture hash,
+source revision, request budget and native `/v1/systemone` path, with
+`executed_checkpoint_revision: null`. A qualified server must bind its
+served model name and actual checkpoint/runtime before those requests can be
+executed and compared. There is no chat-completions or generative fallback.
+NVIDIA's plan explicitly requests `state_sees_own_question`; the different
+attention layout needs a separately labelled arm. Resource limits, pinned
+runtime review, response parity and independent calibration remain open.
+The published context limit is metadata, not a qualified serving allocation.
+
+Prepare each plan offline, substituting any one of the three exact model IDs:
+
+```sh
+python -m scripts.hosted_specialist_development \
+  --model baselabs/mammoth-1 --plan-only --max-requests 36 \
+  --output /tmp/mammoth-decision-plan.json
+```
+
+The separately named, mutable Baseten aliases are executable through the
+existing explicitly opted-in hosted diagnostic lane:
+`decision-models/baseten-mammoth-27b-latest` and
+`decision-models/baseten-elephant-9b-latest`. Their fixed endpoint is
+`https://inference.baseten.co/v1/systemone`, using `BASETEN_API_KEY` with the
+publisher's `Api-Key` authorization scheme. See the current
+[Mammoth](https://www.baseten.co/library/mammoth-1/) and
+[Elephant](https://www.baseten.co/library/elephant-1/) API examples.
+These aliases are not evidence that the pinned downloadable checkpoint ran.
+Receipts mark the alias mutable and leave executed checkpoint revision null.
+The existing explicit hosted flag, 36-request budget, public synthetic input,
+strict identity and probability checks, no redirects/retries, and no hosted
+execution in GitHub Actions all apply. No live call or credential access was
+performed for this change.
+
+The source cases remain consumed development data. Existing direct and
+directional thresholds are fixed diagnostics, not independently calibrated
+correctness probabilities. Invalid distributions continue to abstain.
+Compare paired gains/losses, false equivalences, abstention, distributions,
+latency, failures and actual cost under matched inputs before considering
+independent evaluation. Canonical packs promoted: zero.
+
+Validation: nine new regression cases failed on the prior PR head; all
+19 hosted specialist tests pass with the consumer bindings, including
+unchanged OpenRouter controls. On Python 3.12.16 with the hash-verified CI
+dependency lock, the full offline Python suite passed: 993 passed, three
+skipped. Markdown/index, foundation, pack, artifact and Conductor link
+validation passed, as did scoped Ruff formatting/lint and Bandit. The quick
+profile's Python portion passed before changes; its Rust format step could
+not run because Cargo was unavailable. Hosted full CI and native Rust checks
+remain receiving gates. Independent source/protocol review found no material
+issue; native runtime execution and scientific reference gates remain open.
+Rollback is the scoped trial-binding commit; prior providers and controls
+remain in the same harness.
