@@ -491,13 +491,13 @@ ledger alone does not attest the weights that ran.
 ### Reproduce offline
 
 Python 3.12 is the existing consumer CI profile. CI checks out the shared adapter
-at immutable source revision `d3e55e7d641e636893ffbe14d5249ab6fbd3c41f` and adds its `src` directory
+at immutable source revision `ae72bcc2c39e2ea91319af5b11e29d69547ec987` and adds its `src` directory
 to the test import path. The existing hash-closed Python wheel environment
 remains unchanged. To use a local checkout of that exact source:
 
 ```bash
 git clone https://github.com/edithatogo/models_lang.git ../models_lang-decisions
-git -C ../models_lang-decisions checkout --detach d3e55e7d641e636893ffbe14d5249ab6fbd3c41f
+git -C ../models_lang-decisions checkout --detach ae72bcc2c39e2ea91319af5b11e29d69547ec987
 export PYTHONPATH="$(cd ../models_lang-decisions/src && pwd)"
 python -m scripts.native_decision_development \
   --export-model baselabs/mammoth-1 --output target/mammoth.bundle.json
