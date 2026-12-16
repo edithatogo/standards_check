@@ -185,6 +185,14 @@ def test_edited_bundle_and_changed_protocol_are_rejected(tmp_path):
         native.build_bundle(tmp_path, MODELS[0])
 
 
+def test_successful_record_may_omit_optional_error():
+    _, raw, run = prepared()
+    del run["records"][0]["error"]
+    result = native.evaluate_saved(ROOT, raw, native.encode_json(run))
+    assert result["records"][0]["error"] is None
+    assert result["error_records"] == 0
+
+
 def test_duplicate_json_fields_and_oversized_files_fail_closed(tmp_path, monkeypatch):
     _, raw, run = prepared()
     duplicate = raw.replace(b'"schema_version": 1,', b'"schema_version": 1,"schema_version":1,', 1)
@@ -206,6 +214,9 @@ def test_offline_cli_exports_and_evaluates_without_credentials_or_transport(tmp_
     ])
     native.main()
     raw = bundle_path.read_bytes()
+    with pytest.raises(FileExistsError):
+        native.main()
+    assert bundle_path.read_bytes() == raw
     bundle = json.loads(raw)
     run_path = tmp_path / "saved-run.json"
     run_path.write_bytes(native.encode_json(sample_run(bundle, raw)))

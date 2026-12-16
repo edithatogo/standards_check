@@ -98,7 +98,7 @@ def evaluate_saved(root, bundle_bytes, run_bytes):
                 "case_id": case_id,
                 "request_sha256": record["request_sha256"],
                 "status": record["status"],
-                "error": record["error"],
+                "error": record.get("error"),
                 "direct": direct[case_id],
                 "directional": directional[case_id],
                 "answers": answers,
@@ -164,7 +164,8 @@ def main():
             args.root, read_bounded(args.bundle), read_bounded(args.evaluate_run)
         )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_bytes(encode_json(result))
+    with args.output.open("xb") as stream:
+        stream.write(encode_json(result))
 
 
 if __name__ == "__main__":

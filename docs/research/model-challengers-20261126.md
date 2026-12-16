@@ -515,13 +515,16 @@ python -m scripts.native_decision_development \
   --output target/mammoth.evaluation.json
 ```
 
+Output paths must be new; bundle and evaluation files are never overwritten.
 The evaluator fails closed on modified or partial evidence. Its report binds
 the exact source file hashes, retains failures and preserves all existing
 scientific and canonical-pack holds. This software increment includes synthetic
 response fixtures for contract regressions; those fixtures are not observed
 model results. No actual Mammoth, Elephant or Nemotron inference was performed
 for this change. The initial environment interruption prevented local execution.
-After recovery, 43 focused native, hosted and bootstrap regressions passed on
+After recovery, 44 focused native, hosted and bootstrap regressions passed on
 Python 3.12.16 using the pinned shared source. The independent review's omitted
-error-normalization case first failed, then passed after correction. Ruff lint,
+error-normalization case first failed, then passed after correction. Optional
+successful-record error fields and exclusive output creation also have observed
+failure-first regressions. Ruff lint,
 format and diff checks passed; the full suite remains a hosted receiving gate.
