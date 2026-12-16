@@ -248,9 +248,7 @@ def test_native_trial_rejects_changed_fixture(tmp_path):
     "decision-models/baseten-mammoth-27b-latest",
     "decision-models/baseten-elephant-9b-latest",
 ])
-def test_baseten_cli_uses_api_key_and_preserves_mutable_identity(model, monkeypatch, tmp_path):
-    import requests
-
+def test_baseten_diagnostic_preserves_auth_contract_and_mutable_identity(model):
     calls = []
 
     class Response:
@@ -279,22 +277,45 @@ def test_baseten_cli_uses_api_key_and_preserves_mutable_identity(model, monkeypa
             calls.append(kwargs["json"])
             return Response()
 
-    monkeypatch.setattr(requests, "Session", Session)
-    monkeypatch.setenv("BASETEN_API_KEY", "fixture-key")
-    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    output = tmp_path / "result.json"
-    args = ["hosted", "--model", model, "--root", str(ROOT), "--output", str(output),
-            "--max-requests", "36"]
-    monkeypatch.setattr(sys, "argv", args)
-    with pytest.raises(SystemExit, match="authorization"):
-        hosted.main()
-    monkeypatch.setattr(sys, "argv", args + ["--allow-hosted-public-development"])
-    hosted.main()
-    result = json.loads(output.read_text())
+    endpoint, _ = hosted.DECISION_MODELS[model]
+    post = hosted.make_post(Session(), endpoint, "fixture-key", 36, auth_scheme="Api-Key")
+    result = hosted.evaluate_decision(ROOT, model, post)
     assert len(calls) == 36
     assert result["requested_model"] == model
     assert result["hosted_alias_mutable"] is True
     assert result["executed_checkpoint_revision"] is None
     assert result["scientific_qualification"] is False
-    assert "fixture-key" not in output.read_text()
+    assert "fixture-key" not in json.dumps(result)
     assert result["summary"]["direct"]["abstained"] == 36
+
+
+@pytest.mark.parametrize("model", [
+    "decision-models/baseten-mammoth-27b-latest",
+    "decision-models/baseten-elephant-9b-latest",
+])
+@pytest.mark.parametrize("allow_hosted", [False, True])
+@pytest.mark.parametrize("github_actions", ["false", "true"])
+def test_requested_hosted_aliases_require_free_public_runners(
+    model, allow_hosted, github_actions, monkeypatch, tmp_path
+):
+    def forbidden(*args, **kwargs):
+        pytest.fail("held alias must not access credentials or open transport")
+
+    class GuardedEnvironment(dict):
+        get = forbidden
+
+    environment = GuardedEnvironment(
+        GITHUB_ACTIONS=github_actions, BASETEN_API_KEY="fixture-key"
+    )
+    monkeypatch.setattr(hosted, "os", SimpleNamespace(environ=environment))
+    monkeypatch.setitem(sys.modules, "requests", SimpleNamespace(Session=forbidden))
+    monkeypatch.setattr(hosted, "make_post", forbidden)
+    output = tmp_path / "result.json"
+    args = ["hosted", "--model", model, "--root", str(ROOT), "--output", str(output),
+            "--max-requests", "36"]
+    if allow_hosted:
+        args.append("--allow-hosted-public-development")
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(SystemExit, match="free public runners only"):
+        hosted.main()
+    assert not output.exists()

@@ -537,3 +537,23 @@ reference change with no parser, fixture, protocol, model checkpoint or
 runtime behavior change. Preserve the #209 test/coverage evidence as history;
 require fresh protected checks for this pin. Rollback restores the prior exact
 source pin. Existing scientific and native-execution holds remain unchanged.
+
+T01.063–064 / #111/#158 (16 December 2026), current execution restriction:
+the [free-public-only policy](../../../docs/research/model-challengers-20261126.md#free-public-runners-only--16-december-2026)
+sets a USD 0 ceiling for the three requested decision candidates. The paid A100
+proposal is cancelled. Standard public GitHub runners support offline checks;
+anonymous public ZeroGPU is eligible only within its actual free quota and the
+existing runtime and identity gates. The two new Baseten aliases are held before
+credential or transport access, even with the former hosted opt-in flag. This
+supersedes their earlier execution permission while retaining historical evidence,
+the three offline plans and saved-response evaluation. Frozen protocols, fixtures,
+shared source pins, unrelated providers and workflow protections are unchanged.
+
+Validation from main `530d00229b755ae4a90e1cfe09d3cb3b325277bf`: all eight new
+alias rejection cases failed before the guard and passed after it. The specialist
+suite passed 27 tests; combined specialist and native offline regressions passed
+59 tests on Python 3.12.16 with the pinned shared contract. Ruff, Markdown,
+57-item index, offline Conductor and diff checks passed. The pre-change quick
+profile ran 67 tests with three optional skips, then stopped because Cargo was
+unavailable; the three Node syntax checks passed separately. Exact-head hosted
+CI remains a receiving requirement. No model inference or credential access ran.

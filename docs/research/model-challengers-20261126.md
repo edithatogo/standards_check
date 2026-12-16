@@ -415,8 +415,8 @@ python -m scripts.hosted_specialist_development \
   --output /tmp/mammoth-decision-plan.json
 ```
 
-The separately named, mutable Baseten aliases are executable through the
-existing explicitly opted-in hosted diagnostic lane:
+The initial trial binding made the separately named, mutable Baseten aliases
+available through the explicitly opted-in hosted diagnostic lane:
 `decision-models/baseten-mammoth-27b-latest` and
 `decision-models/baseten-elephant-9b-latest`. Their fixed endpoint is
 `https://inference.baseten.co/v1/systemone`, using `BASETEN_API_KEY` with the
@@ -427,8 +427,10 @@ These aliases are not evidence that the pinned downloadable checkpoint ran.
 Receipts mark the alias mutable and leave executed checkpoint revision null.
 The existing explicit hosted flag, 36-request budget, public synthetic input,
 strict identity and probability checks, no redirects/retries, and no hosted
-execution in GitHub Actions all apply. No live call or credential access was
-performed for this change.
+execution in GitHub Actions all applied. No live call or credential access was
+performed for that change. The [free-public-only restriction below](#free-public-runners-only--16-december-2026)
+now holds these two hosted aliases before credential or transport access,
+including when the earlier hosted opt-in flag is supplied.
 
 The source cases remain consumed development data. Existing direct and
 directional thresholds are fixed diagnostics, not independently calibrated
@@ -449,6 +451,33 @@ remain receiving gates. Independent source/protocol review found no material
 issue; native runtime execution and scientific reference gates remain open.
 Rollback is the scoped trial-binding commit; prior providers and controls
 remain in the same harness.
+
+## Free public runners only — 16 December 2026
+
+The owner's current instruction limits these requested decision trials to
+free public runners with a total spending ceiling of USD 0. The earlier paid
+A100 proposal is cancelled. The shared
+[execution policy](https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md)
+and `runner_policy` in its trial catalogue govern eligible routes: standard
+GitHub-hosted runners in public repositories for offline checks, and anonymous
+public ZeroGPU only within the actual available free quota. Quota exhaustion
+is a hold; it does not authorize a paid fallback, account upgrade or credential use.
+
+`scripts.hosted_specialist_development` rejects the two requested Baseten aliases
+before reading the environment or creating a session. Their earlier hosted flag
+cannot override this restriction. Historical alias metadata and synthetic
+contract tests remain available, with no claim that a pinned checkpoint ran.
+The three pinned `--plan-only` routes, native bundle export and saved-response
+evaluation remain offline operations.
+
+The [standard public GitHub hardware](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+provides no CUDA GPU and is insufficient for these exact BF16 serving runtimes.
+[Larger and GPU runners are billed even for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+and are excluded. Any eligible free execution still needs the existing exact
+checkpoint, native response, runtime and quota evidence. An unverified model
+echo, a mutable hosted alias or a quantized substitute cannot close those gates.
+The frozen protocol, fixture, parser source pin, calibration and scientific
+qualification requirements remain unchanged.
 
 ## Native request bundles and saved-response evaluation — 16 December 2026
 
