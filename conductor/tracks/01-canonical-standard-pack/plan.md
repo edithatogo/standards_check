@@ -526,3 +526,14 @@ reuse the frozen 36-case development experiment and pinned shared parser.
 Request order, source hashes and failed cases are retained; provider confidence
 stays separate from probabilities. Offline contract tests do not close runtime,
 independent-reference, correctness-calibration or canonical-pack admission gates.
+
+T01.063–064 / #111/#158 (16 December 2026), shared-runtime receiving pin:
+following models_lang #17, use merged source revision
+`ae72bcc2c39e2ea91319af5b11e29d69547ec987` in the existing offline CI checkout
+and reproduction commands. The prior reviewed PR head
+`d3e55e7d641e636893ffbe14d5249ab6fbd3c41f` and merged revision have the identical
+Git tree `4adecb12e4d7957de24d6479dd5b721c35e892a0`; this is a durable receiving
+reference change with no parser, fixture, protocol, model checkpoint or
+runtime behavior change. Preserve the #209 test/coverage evidence as history;
+require fresh protected checks for this pin. Rollback restores the prior exact
+source pin. Existing scientific and native-execution holds remain unchanged.
