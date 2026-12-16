@@ -505,6 +505,21 @@ catalogue enrichment/vector work retained. No duplicate owner or
 registry; source qualification #188, independent labels and same-ID
 analysis still held.
 
+
+T01.025/031/052/053/064 #111/#95/#158: #191 protected merge ede0ac97
+verified. [Role-aware manual recovery and native compiler feasibility](../../source-reconciliation/bibliographic-recovery-20261126.md#protected-integration-and-role-aware-recovery-increment-27-november).
+Eight exact planned tokens independently observed; seven primary/co-publication
+leads and shared RAMESES development report, two distinct primary leads
+on follow-up; no native live execution or qualified sources. Twelve
+supplementary source leads handed to #188. Historical measured 11 requests,
+7 exact responses/4 work IDs, 30.4659 request seconds; all requested
+descriptive strata and missingness retained. Four focused tests pass.
+Explicit offline exact pinned native CLI candidate and authority-denial
+test added to existing workflow; upstream #831/privacy/H-002 authority
+still holds, no admitted runtime. Actual hosted proof, independent
+source/reference lock and same-ID recall still required.
+
+
 T01.063–064 / #111/#158, Tracks 01/05 (16 December 2026):
 [Mammoth, Elephant and Nemotron Decision trial bindings](../../../docs/research/model-challengers-20261126.md#16-december-2026--mammoth-elephant-and-nemotron-decision-trial-bindings)
 reuse the frozen 36-case development fixture. All three pinned checkpoints
@@ -557,3 +572,18 @@ suite passed 27 tests; combined specialist and native offline regressions passed
 profile ran 67 tests with three optional skips, then stopped because Cargo was
 unavailable; the three Node syntax checks passed separately. Exact-head hosted
 CI remains a receiving requirement. No model inference or credential access ran.
+
+
+T01.025/031/052/053/064 / #111/#95/#158 (17 December 2026), PR #196:
+reconcile receiving main `fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b`,
+retaining both appended research records and the current free-public-only
+execution restriction. Quote the two literal Git tree revision arguments in
+the compiler workflow after hosted actionlint reported ShellCheck SC1083.
+All 22 focused bibliographic recovery and compiler-boundary tests passed
+locally on Python 3.12.16; Markdown, index and offline Conductor checks passed.
+The local quick profile ran 67 tests (three optional skips), then stopped
+because Cargo was unavailable. The workspace later went offline; the exact
+merge is prepared from revision-bound Git blobs through the authenticated
+connector. Full fresh protected checks remain required before integration.
+No native compilation, provider request, source/reference qualification or
+scientific admission is inferred from these maintenance checks.
