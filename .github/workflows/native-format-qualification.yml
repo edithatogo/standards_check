@@ -47,7 +47,7 @@ jobs:
           cp experiments/native-format-qualification/Cargo.lock.candidate \
             experiments/native-format-qualification/Cargo.lock
           cp deny.toml experiments/native-format-qualification/deny.toml
-          echo '20f995abbc9e34022e94d4dbd8f85183df6dcb29ad301feaece676a63b52ed92  experiments/native-format-qualification/Cargo.lock' | sha256sum --check
+          echo 'b2371a6838df479423fb456938ef02f1e0231b646919f99a264c72c27f34bfe2  experiments/native-format-qualification/Cargo.lock' | sha256sum --check
           cp experiments/native-format-qualification/Cargo.lock target/native-format-evidence/Cargo.lock
           python3 - <<'PY'
           import hashlib

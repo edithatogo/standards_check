@@ -129,3 +129,14 @@ execution is claimed. Require fresh hosted policy, compilation and two
 synthetic tests, plus all seven protected repository contexts. Historical
 E18 results remain separate; this integration cannot admit production
 dependencies, general normalization, source rights or scientific validity.
+
+
+### Native-format advisory follow-up — 17 December 2026
+
+Current-head run 49913638942 reached the unchanged dependency gate and rejected
+candidate serde_json 1.0.154 under three published RustSec advisories. A precise
+isolated lock update selects patched 1.0.157; the workflow hash binds the new
+candidate. All four direct pins, other package records, source, root graph and
+deny policy remain unchanged. Details and both lock identities are retained in
+`experiments/native-format-qualification/qualification.md`. Actual fresh policy,
+Rust 1.100.0 compilation and offline synthetic execution are still open gates.

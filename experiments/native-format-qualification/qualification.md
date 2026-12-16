@@ -34,3 +34,26 @@ actual offline compilation/tests.
 ## Import repair and receiving-main reconciliation
 
 Original run 45785734826 passed candidate cargo-deny advisories, bans, licences and sources; Rust test compilation failed with two E0425 missing acceptor and two E0423 compose module/function errors. Use the pinned 1.3.1 API imports [compose](https://docs.rs/rustfst/1.3.1/rustfst/algorithms/compose/fn.compose.html) and [acceptor](https://docs.rs/rustfst/1.3.1/rustfst/utils/fn.acceptor.html). Preserve original tests and exact candidate lock; no new dependencies or change to policy. Reconcile E9/E11 receiving main 776ed1db, with disjoint changes. No successful parser/WFST test claim until actual fresh hosted compilation and execution. #180's source candidate copy requires later reconciliation.
+
+## Advisory repair — 17 December 2026
+
+Fresh native qualification [49913638942](https://github.com/edithatogo/standards_check/actions/runs/49913638942)
+rejected the historical candidate graph at its dependency policy gate. Its
+`serde_json 1.0.154` entry is affected by
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649),
+[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and
+[RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659).
+The published patched ranges require at least 1.0.157 for all three.
+
+A bounded Cargo precise update changes only that registry package's version to
+1.0.157 and its authenticated registry checksum. All other package records,
+87 registry packages, and the four direct pins are unchanged. The new candidate
+lock SHA-256 is `b2371a6838df479423fb456938ef02f1e0231b646919f99a264c72c27f34bfe2`;
+the workflow now verifies those exact bytes before the unchanged dependency
+policy gate. The root workspace graph, source fixtures and deny policy are unchanged.
+
+Local validation checked the generated lock, registry sources/checksums and
+exact direct pins. Cargo 1.88.0 performed lock resolution only; it did not
+qualify compilation under the required hosted Rust 1.100.0 toolchain. Fresh
+policy, compiler and offline synthetic tests remain required. The earlier lock
+and failed run above remain historical evidence, not successful qualification.
