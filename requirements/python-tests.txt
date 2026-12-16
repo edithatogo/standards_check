@@ -18,3 +18,10 @@ hypothesis==6.170.17
 # Qualified two-worker CI execution; test-only, Track 05.
 pytest-xdist==3.8.0
 execnet==2.1.2
+
+# Offline synthetic catalogue classifier regressions; test-only, Track 01.
+# Reuse the explicit research pins; no model assets or application dependency.
+# scikit-learn and threadpoolctl: BSD-3-Clause; joblib: BSD-3-Clause.
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
