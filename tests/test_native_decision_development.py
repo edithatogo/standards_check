@@ -3,11 +3,13 @@
 import copy
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 import pytest
-from models_lang_decisions.contract import request_bytes, validate_bundle
+from models_lang_decisions.contract import request_bytes, validate_bundle, validate_run
+from models_lang_decisions.runner import run_bundle
 
 from scripts import hosted_specialist_development as hosted
 from scripts import native_decision_development as native
@@ -78,7 +80,9 @@ def test_export_uses_same_36_blinded_native_requests_and_exact_identity(model):
         (ROOT / native.PROTOCOL_PATH).read_bytes()
     ).hexdigest()
     serialized = json.loads(native.encode_json(bundle))
-    for actual, prior, decoded in zip(bundle["requests"], plan["requests"], serialized["requests"]):
+    for actual, prior, decoded in zip(
+        bundle["requests"], plan["requests"], serialized["requests"], strict=True
+    ):
         assert actual["case_id"] == prior["case_id"]
         assert request_bytes(actual["request"]) == request_bytes(prior["body"])
         assert request_bytes(decoded["request"]) == request_bytes(prior["body"])
@@ -232,3 +236,100 @@ def test_offline_cli_exports_and_evaluates_without_credentials_or_transport(tmp_
     ])
     with pytest.raises(SystemExit):
         native.main()
+
+
+@pytest.mark.parametrize("delta", [-1, 1])
+def test_export_rejects_changed_planner_denominator(monkeypatch, delta):
+    plan = hosted.plan_decision_trial(ROOT, MODELS[0])
+    if delta < 0:
+        plan["requests"].pop()
+    else:
+        plan["requests"].append(copy.deepcopy(plan["requests"][0]))
+    monkeypatch.setattr(hosted, "plan_decision_trial", lambda root, model: plan)
+    with pytest.raises(ValueError, match="^frozen native development denominator mismatch$"):
+        native.build_bundle(ROOT, MODELS[0])
+
+
+@pytest.mark.parametrize("permutation", ["questions", "criteria"])
+def test_export_rejects_planner_question_or_option_order_drift(monkeypatch, permutation):
+    plan = hosted.plan_decision_trial(ROOT, MODELS[0])
+    request = plan["requests"][0]["body"]
+    questions = request["questions"]
+    if permutation == "questions":
+        request["questions"] = dict(reversed(list(questions.items())))
+    else:
+        criteria = questions["relation"]["criteria"]
+        questions["relation"]["criteria"] = dict(reversed(list(criteria.items())))
+    monkeypatch.setattr(hosted, "plan_decision_trial", lambda root, model: plan)
+    with pytest.raises(ValueError, match="^frozen native development question order mismatch$"):
+        native.build_bundle(ROOT, MODELS[0])
+
+
+@pytest.mark.parametrize("request_size", [32_768, 32_769])
+def test_export_enforces_exact_serialized_request_size_limit(monkeypatch, request_size):
+    plan = hosted.plan_decision_trial(ROOT, MODELS[0])
+    request = plan["requests"][0]["body"]
+    padding = request_size - len(request_bytes(request))
+    assert padding > 0
+    request["state"]["A"] += "x" * padding
+    assert len(request_bytes(request)) == request_size
+    monkeypatch.setattr(hosted, "plan_decision_trial", lambda root, model: plan)
+    if request_size == 32_768:
+        bundle = native.build_bundle(ROOT, MODELS[0])
+        assert len(request_bytes(bundle["requests"][0]["request"])) == request_size
+    else:
+        with pytest.raises(ValueError, match="^frozen native development request exceeds limit$"):
+            native.build_bundle(ROOT, MODELS[0])
+
+
+def test_valid_shared_preflight_is_not_counted_as_response_measurement():
+    bundle, raw, _ = prepared()
+    preflight = run_bundle(
+        bundle,
+        execution_mode="preflight",
+        provenance={"bundle_sha256": hashlib.sha256(raw).hexdigest()},
+    )
+    assert validate_run(bundle, preflight)["execution_mode"] == "preflight"
+    assert preflight["inference_executed"] is False
+    assert all(record["status"] == "error" for record in preflight["records"])
+    with pytest.raises(ValueError, match="^preflight is not a saved response measurement$"):
+        native.evaluate_saved(ROOT, raw, native.encode_json(preflight))
+
+
+def test_export_cli_rejects_evaluation_only_bundle_argument(tmp_path, monkeypatch, capsys):
+    output = tmp_path / "unused-output.json"
+    monkeypatch.setattr(sys, "argv", [
+        "native", "--root", str(ROOT), "--export-model", MODELS[0],
+        "--bundle", str(tmp_path / "not-read.json"), "--output", str(output),
+    ])
+    with pytest.raises(SystemExit) as error:
+        native.main()
+    assert error.value.code == 2
+    assert "--bundle applies only to --evaluate-run" in capsys.readouterr().err
+    assert not output.exists()
+
+
+def test_module_entrypoint_exports_a_blinded_bundle_without_inference(tmp_path):
+    output = tmp_path / "entrypoint-bundle.json"
+    completed = subprocess.run(
+        [sys.executable, "-m", "scripts.native_decision_development", "--root", str(ROOT),
+         "--export-model", MODELS[0], "--output", str(output)],
+        cwd=ROOT, check=True, capture_output=True, text=True, timeout=30,
+    )
+    assert completed.stdout == ""
+    bundle = validate_bundle(json.loads(output.read_bytes()))
+    assert bundle["candidate_id"] == MODELS[0]
+    assert len(bundle["requests"]) == 36
+    assert all("reference" not in row["request"] for row in bundle["requests"])
+
+
+@pytest.mark.parametrize("payload", [b"", b"x" * 20])
+def test_bounded_reader_rejects_empty_and_accepts_exact_limit(tmp_path, monkeypatch, payload):
+    path = tmp_path / "boundary.json"
+    path.write_bytes(payload)
+    monkeypatch.setattr(native, "MAX_FILE_BYTES", 20)
+    if payload:
+        assert native.read_bounded(path) == payload
+    else:
+        with pytest.raises(ValueError, match="^saved native decision evidence exceeds file limit$"):
+            native.read_bounded(path)
