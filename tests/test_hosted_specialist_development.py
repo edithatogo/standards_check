@@ -224,6 +224,10 @@ def test_native_trial_cli_is_offline_plan_not_runtime_admission(model, revision,
     plan = json.loads(output.read_text())
     assert plan["checkpoint_revision"] == revision
     assert plan["inference_executed"] is False
+    first = plan["requests"][0]["body"]
+    assert list(first["questions"]) == ["relation", "a_to_b", "b_to_a", "joint"]
+    assert list(first["questions"]["relation"]["criteria"]) == list(lfm.RELATIONS)
+    assert list(first["questions"]["a_to_b"]["criteria"]) == list(lfm.YES_NO)
     monkeypatch.setattr(sys, "argv", args)
     with pytest.raises(SystemExit, match="runtime qualification"):
         hosted.main()
