@@ -80,6 +80,21 @@ jobs:
           "$ci_python" -m pip freeze > target/coverage/ci-python-environment.txt
           sha256sum requirements/ci-python312-linux-x86_64.lock.txt requirements/ci-python312-linux-x86_64.inputs.sha256 > target/coverage/ci-python-lock.sha256
           echo "$RUNNER_TEMP/standardflow-ci-python/bin" >> "$GITHUB_PATH"
+      - name: Check out pinned native decision contract
+        if: matrix.component == 'python'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: ae72bcc2c39e2ea91319af5b11e29d69547ec987
+          path: target/native-decision-runtime
+          persist-credentials: false
+          submodules: false
+      - name: Bind the shared adapter for offline decision regressions
+        if: matrix.component == 'python'
+        run: |
+          test "$(git -C target/native-decision-runtime rev-parse HEAD)" = "ae72bcc2c39e2ea91319af5b11e29d69547ec987"
+          git -C target/native-decision-runtime rev-parse HEAD > target/coverage/native-decision-runtime-revision.txt
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/target/native-decision-runtime/src" >> "$GITHUB_ENV"
       - name: Verify the native legacy PNG to TIFF renderer
         if: matrix.component == 'python'
         run: |
@@ -156,6 +171,7 @@ jobs:
             --output target/coverage/contracts-preview --revision "$(git rev-parse HEAD)" \
             | tee target/coverage/contracts-preview-receipt.json
           cargo build --locked -p standardflow-cli
+          python -m coverage run -m pytest --import-mode=importlib tests/native_searchright_conservation.py
           python -m coverage run -m scripts.qualify_legacy_prisma \
             --rust-cli target/debug/standardflow --output target/coverage/legacy-prisma.json
           python -m coverage run -m scripts.qualify_pack_differential \
