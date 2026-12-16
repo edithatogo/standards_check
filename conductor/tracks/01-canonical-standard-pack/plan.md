@@ -576,3 +576,25 @@ module coverage rose from 34% to 93%. These fixtures are synthetic: no new
 model weights, catalogue observations or scientific reference labels. Fresh
 exact-head repository coverage, privacy, inventory, CodeQL and assurance
 remain required before integration; no threshold or reference gate changed.
+
+## PR 195 synthetic classifier regressions, 17 December 2026
+
+Reconciled PR 195 with main `fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b`.
+Added synthetic positive and rejection tests for matched classifier cells,
+unknown labels, missing titles, role candidates, fold identities and exact
+input hashes. The local 13-test suite exercises the unchanged research module
+at 93% branch-inclusive coverage. The fresh hosted job then exposed four
+missing-scikit-learn failures: the local research environment was insufficient
+evidence for the ordinary clean CI dependency closure.
+
+Declare the same research scikit-learn 1.8.0, joblib 1.5.3 and threadpoolctl
+3.6.0 versions for test-only synthetic execution. Their downloaded PyPI Linux
+wheels match the recorded SHA-256 values and BSD-3-Clause metadata. Preserve
+all 92 existing lock records; the three additions accept the existing NumPy
+and SciPy requirements. The new 95-wheel lock has SHA-256
+`a1479dbdb9fa927a9641bcb4c7019c6ae5719a58ab3e86e600830248781995e0`.
+The portable profile hash is updated; clean hash-only installation, complete
+coverage and protected CI must still pass at the new head. No runtime, model,
+catalogue-source, scientific or source-rights admission follows from these
+small synthetic regressions. The full neural research qualification stays
+opt-in and held on its existing evidence requirements.

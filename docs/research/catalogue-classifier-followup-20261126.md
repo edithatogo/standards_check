@@ -77,8 +77,10 @@ measurement, model card and environment; no raw titles or vectors exported.
 Do not start a hosted neural run unless exact prior artifact, assets, pins
 and runtime are available. Stop on hash or fold mismatch. Record transport
 or runtime failures explicitly. No new maintained application dependency.
-The explicit research runtime test is opt-in because scikit-learn is
-not part of the maintained ordinary test dependencies.
+The full research runtime test remains opt-in. Ordinary CI also executes
+the small synthetic classifier regressions with the same scikit-learn,
+joblib and threadpoolctl pins in the test-only dependency profile; no
+catalogue source bytes, model assets or hosted inference are required.
 
 ## Retention and acceptance
 
@@ -106,3 +108,21 @@ Both original artifacts are digest-verified and retained privately. RED
 missing assignment decoder, GREEN six focused and 16 extracted-module tests.
 All local case-level metrics, rankings and roles exactly equal v2. No neural
 inference result from either failed job; new hosted replay required.
+
+## Synthetic regression dependency repair, 17 December 2026
+
+The fresh Python coverage job at `052ec2f5aa90d7114609e1612c886f3e4e224471`
+failed four new classifier tests because the clean CI environment did not
+include scikit-learn. The local environment had that optional research
+package, so its 13 passing tests alone did not establish the CI closure.
+
+Declare the existing research versions scikit-learn 1.8.0, joblib 1.5.3 and
+threadpoolctl 3.6.0 as test-only dependencies. Add their verified PyPI wheel
+hashes to the existing CPython 3.12 Linux lock and update the portable
+profile digest. Their ordinary dependency constraints accept the retained
+NumPy and SciPy pins; no existing locked distribution changes. Keep the
+hash-only, binary-only clean install, dependency check, offline profile
+validation, coverage threshold and scientific acceptance gates intact.
+The new exact-head hosted install and complete coverage result remain the
+receiving gate. Synthetic classifier coverage does not qualify catalogue
+predictions, neural assets, source rights or runtime admission.
