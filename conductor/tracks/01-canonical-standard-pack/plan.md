@@ -519,3 +519,10 @@ gates; local Cargo was unavailable. Native runtime admission, actual model
 execution, independent calibration/reference and scientific gates remain
 held. No inference, credential use, canonical promotion or extra benchmark
 runtime.
+
+T01.063–064 / #111/#158 (16 December 2026):
+[native bundle export and saved-response evaluation](../../../docs/research/model-challengers-20261126.md#native-request-bundles-and-saved-response-evaluation--16-december-2026)
+reuse the frozen 36-case development experiment and pinned shared parser.
+Request order, source hashes and failed cases are retained; provider confidence
+stays separate from probabilities. Offline contract tests do not close runtime,
+independent-reference, correctness-calibration or canonical-pack admission gates.

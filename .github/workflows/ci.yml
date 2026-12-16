@@ -80,6 +80,21 @@ jobs:
           "$ci_python" -m pip freeze > target/coverage/ci-python-environment.txt
           sha256sum requirements/ci-python312-linux-x86_64.lock.txt requirements/ci-python312-linux-x86_64.inputs.sha256 > target/coverage/ci-python-lock.sha256
           echo "$RUNNER_TEMP/standardflow-ci-python/bin" >> "$GITHUB_PATH"
+      - name: Check out pinned native decision contract
+        if: matrix.component == 'python'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: 2e5f0620254922dde391cfd3491d1c6254cdbedf
+          path: target/native-decision-runtime
+          persist-credentials: false
+          submodules: false
+      - name: Bind the shared adapter for offline decision regressions
+        if: matrix.component == 'python'
+        run: |
+          test "$(git -C target/native-decision-runtime rev-parse HEAD)" = "2e5f0620254922dde391cfd3491d1c6254cdbedf"
+          git -C target/native-decision-runtime rev-parse HEAD > target/coverage/native-decision-runtime-revision.txt
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/target/native-decision-runtime/src" >> "$GITHUB_ENV"
       - name: Verify the native legacy PNG to TIFF renderer
         if: matrix.component == 'python'
         run: |

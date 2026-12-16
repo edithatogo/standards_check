@@ -449,3 +449,74 @@ remain receiving gates. Independent source/protocol review found no material
 issue; native runtime execution and scientific reference gates remain open.
 Rollback is the scoped trial-binding commit; prior providers and controls
 remain in the same harness.
+
+## Native request bundles and saved-response evaluation — 16 December 2026
+
+T01.063–064 / #111/#158. The native development companion connects the same
+36 consumed synthetic cases to the shared `models_lang_decisions` contract.
+It exports a request bundle for each pinned Mammoth, Elephant or Nemotron
+checkpoint and evaluates a complete saved run from the shared runner. Neither
+operation opens transport, reads credentials, downloads weights or performs
+inference. Runtime admission and independent scientific qualification remain open.
+
+The protocol is
+[native-decision-development-v1.protocol.json](../../contracts/examples/native-decision-development-v1.protocol.json),
+with raw SHA-256 `d56791d2c6a7b48cde0972625ab6c6247998152c3c43b439c4786b614bf5ee98`.
+It freezes the existing four native **choice** questions and their option order,
+the fixture hash, 36-case denominator, legacy B-relative-to-A orientation and
+existing diagnostic thresholds. The shared contract also supports native `noul`
+and `score`; this experiment does not replace its frozen choice tasks with those
+primitives. A response with the wrong primitive is rejected.
+
+Request hashes preserve question and criteria insertion order. Reversing the
+criteria changes the request digest, and rehashing such a request cannot admit it
+into this frozen trial. The earlier `--plan-only` export also retains that
+order. Each saved-run evaluation verifies the actual bundle-file hash, protocol,
+fixture, checkpoint and complete ordered case/request inventory before scoring.
+The shared validator rechecks the raw responses and any supplied normalization;
+consumer code does not duplicate the provider parser or transport.
+
+Every error remains an abstention in the 36-case denominator. Valid answers
+retain the full probability vector and separate `provider_confidence`. A high
+provider confidence cannot override the existing equivalence or directional
+thresholds. These values are diagnostic model outputs, without calibrated
+probability-of-correctness or independent reference claims. Preflight results
+cannot be evaluated as response measurements. Output records the saved source's
+execution mode separately from this evaluator's `inference_executed: false` and
+`new_requests: 0`; `executed_checkpoint_revision` remains null because a saved
+ledger alone does not attest the weights that ran.
+
+### Reproduce offline
+
+Python 3.12 is the existing consumer CI profile. CI checks out the shared adapter
+at immutable source revision `2e5f0620254922dde391cfd3491d1c6254cdbedf` and adds its `src` directory
+to the test import path. The existing hash-closed Python wheel environment
+remains unchanged. To use a local checkout of that exact source:
+
+```bash
+git clone https://github.com/edithatogo/models_lang.git ../models_lang-decisions
+git -C ../models_lang-decisions checkout --detach 2e5f0620254922dde391cfd3491d1c6254cdbedf
+export PYTHONPATH="$(cd ../models_lang-decisions/src && pwd)"
+python -m scripts.native_decision_development \
+  --export-model baselabs/mammoth-1 --output target/mammoth.bundle.json
+```
+
+Use `baselabs/elephant-1` or
+`nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16` for the other frozen candidate.
+The shared runner owns replay, preflight and explicitly authorized execution.
+Once it has produced a complete saved ledger for these exact bundle bytes:
+
+```bash
+python -m scripts.native_decision_development \
+  --bundle target/mammoth.bundle.json \
+  --evaluate-run target/mammoth.saved-run.json \
+  --output target/mammoth.evaluation.json
+```
+
+The evaluator fails closed on modified or partial evidence. Its report binds
+the exact source file hashes, retains failures and preserves all existing
+scientific and canonical-pack holds. This software increment includes synthetic
+response fixtures for contract regressions; those fixtures are not observed
+model results. No actual Mammoth, Elephant or Nemotron inference was performed
+for this change. Local execution became unavailable during development, so
+hosted CI on the published revision supplies the new integration-test result.
