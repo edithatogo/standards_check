@@ -273,3 +273,15 @@ no adoption, no new registry or gate change; #95/#111/#188/T05.049 remain open.
 #185 receiving reconciliation: main d8384d5a incorporates #184 and #186; append-only Track 05 additions conserved from both branches. All prior experimental and corrected source/test blobs unchanged. Exact corrected predecessor ad2d9840 passed all seven required contexts, CodeQL and patch/component coverage; fresh checks required on receiving head. Protected auto-merge retained.
 
 #185 receiving reconciliation: preserve #190's parent-first policy result at main 2d011db1 and the corrected co-extraction controls. Exact scientific holds unchanged; protected auto-merge and fresh checks required.
+
+
+## Dependency review follow-up — 17 December 2026
+
+T05.029/T05.043: [native fuzz-workspace dependency repair](fuzz-dependency-repair-20261217.json)
+updates the independently locked serde family to 1.0.230 and serde_json to 1.0.157.
+Cargo generated the four-package change; locked metadata, the unchanged cargo-deny
+policy and native compilation passed. The exact libfuzzer pin, advisory policy,
+existing campaign and all historical qualification receipts are preserved.
+These parent tasks remain open pending actual-head and receiving qualification
+and their existing operational gates; no new campaign or scientific acceptance
+is claimed.
