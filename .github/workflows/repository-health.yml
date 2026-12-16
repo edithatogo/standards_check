@@ -27,9 +27,31 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: asamarts/alint@465e70c48ec13774c8cb3bb58856b58b71e3a93d # v0.23.0
-        with:
-          config: .alint.yml
+      # The pinned composite action hardcodes the former owner's raw URL.
+      # Keep its release and installer bytes while using the verified new owner.
+      - name: Install alint from pinned upstream source
+        id: install-alint
+        shell: bash
+        env:
+          ALINT_VERSION: v0.23.0
+          ALINT_INSTALLER_URL: https://raw.githubusercontent.com/zeropier/alint/465e70c48ec13774c8cb3bb58856b58b71e3a93d/install.sh
+          ALINT_INSTALLER_SHA256: df46af8f623d1a86f67d179d5c3de2117fcec4e515bbdce7c16582969ff60341
+          INSTALL_DIR: ${{ runner.temp }}/alint-bin
+        run: |
+          set -euo pipefail
+          installer="${RUNNER_TEMP}/alint-install.sh"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' --max-redirs 3 \
+            --connect-timeout 10 --max-time 90 --retry 3 --max-filesize 32768 \
+            "$ALINT_INSTALLER_URL" --output "$installer"
+          printf '%s  %s\n' "$ALINT_INSTALLER_SHA256" "$installer" | sha256sum --check --strict
+          bash "$installer"
+      - name: Lint repository structure
+        id: lint-alint
+        shell: bash
+        run: |
+          set -euo pipefail
+          "${RUNNER_TEMP}/alint-bin/alint" --format github --config .alint.yml check .
 
   repohealth:
     if: github.event_name != 'pull_request'

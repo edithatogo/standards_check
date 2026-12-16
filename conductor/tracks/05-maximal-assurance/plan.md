@@ -97,6 +97,11 @@ implementation revision. See [verification](verification.md) and [metadata](meta
 See [current programme receipt](../01-canonical-standard-pack/representation-programme-20261124.md)
 and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md).
 
+T05.026/T05.037 / #31 (16 December 2026): the
+[pinned alint bootstrap repair](alint-bootstrap-20261216.md) retains the existing
+release and checks after the upstream repository move. Local installer, lint and
+failure-path regressions passed; hosted acceptance remains revision-specific.
+
 ## 25 November: repository maturity programme
 
 - [x] **T05.037** ([#31](https://github.com/edithatogo/standards_check/issues/31)) Enforce qualified formatting, static lint, typing, security lint and author-prose checks through required CI and local hooks; evaluate dead-code analysis and record its findings and gate decision.
