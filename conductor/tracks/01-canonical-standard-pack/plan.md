@@ -504,3 +504,18 @@ upstream security holds remain. #185 receiving tree verified, current
 catalogue enrichment/vector work retained. No duplicate owner or
 registry; source qualification #188, independent labels and same-ID
 analysis still held.
+
+T01.063–064 / #111/#158, Tracks 01/05 (16 December 2026):
+[Mammoth, Elephant and Nemotron Decision trial bindings](../../../docs/research/model-challengers-20261126.md#16-december-2026--mammoth-elephant-and-nemotron-decision-trial-bindings)
+reuse the frozen 36-case development fixture. All three pinned checkpoints
+produce offline native System One request plans; the two distinct mutable
+Baseten aliases use the existing opt-in hosted harness with its documented
+Api-Key scheme. Nine new cases reproduced absent bindings; 19 focused
+tests and the full offline Python suite pass (993 passed, three skipped,
+Python 3.12.16, hash-verified CI dependencies), based on PR #205 head
+`188df3c3afae7f055fe40c9288690c3fc7515c20`. Independent source/protocol
+review found no material issue. Hosted CI and Rust checks remain receiving
+gates; local Cargo was unavailable. Native runtime admission, actual model
+execution, independent calibration/reference and scientific gates remain
+held. No inference, credential use, canonical promotion or extra benchmark
+runtime.

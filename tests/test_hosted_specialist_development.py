@@ -180,3 +180,117 @@ def test_openrouter_decision_pair_uses_frozen_fixture_and_exact_identity(model, 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(SystemExit, match="credential"):
         hosted.main()
+
+
+REQUESTED_CHECKPOINTS = [
+    ("baselabs/mammoth-1", "858aab610d4d124315ebf72d2f36c5e7341f758f"),
+    ("baselabs/elephant-1", "2e80345f1e41b2c1eaff8ae2538c0ac657210c44"),
+    ("nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16", "23d5cfcfa6df559b92b1d4be81c7d980055f829e"),
+]
+
+
+@pytest.mark.parametrize("model,revision", REQUESTED_CHECKPOINTS)
+def test_requested_native_trials_prepare_identical_blinded_cases(model, revision):
+    plan = hosted.plan_decision_trial(ROOT, model)
+    assert plan["checkpoint_revision"] == revision
+    assert plan["fixture_sha256"] == hosted.FIXTURE_HASH
+    assert plan["planned_requests"] == len(plan["requests"]) == 36
+    assert plan["inference_executed"] is False
+    assert plan["scientific_qualification"] is False
+    assert plan["executed_checkpoint_revision"] is None
+    for request in plan["requests"]:
+        body = request["body"]
+        assert body["model"] == model
+        assert set(body["state"]) == {"A", "B"}
+        assert set(body["questions"]) == {"relation", "a_to_b", "b_to_a", "joint"}
+        assert "reference" not in request and "reference" not in body
+        assert "case_id" not in body
+        if model.startswith("nvidia/"):
+            assert body["read_kwargs"] == {"decision_attention_layout": "state_sees_own_question"}
+        else:
+            assert "read_kwargs" not in body
+    assert hosted.plan_decision_trial(ROOT, model) == plan
+
+
+@pytest.mark.parametrize("model,revision", REQUESTED_CHECKPOINTS)
+def test_native_trial_cli_is_offline_plan_not_runtime_admission(model, revision, monkeypatch, tmp_path):
+    output = tmp_path / "plan.json"
+    args = ["hosted", "--model", model, "--root", str(ROOT), "--output", str(output),
+            "--max-requests", "36"]
+    monkeypatch.setattr(hosted, "make_post", lambda *a, **k: pytest.fail("plan must not open transport"))
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(sys, "argv", args + ["--plan-only"])
+    hosted.main()
+    plan = json.loads(output.read_text())
+    assert plan["checkpoint_revision"] == revision
+    assert plan["inference_executed"] is False
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(SystemExit, match="runtime qualification"):
+        hosted.main()
+    monkeypatch.setattr(sys, "argv", [*args[:-1], "35", "--plan-only"])
+    with pytest.raises(SystemExit, match="exactly 36"):
+        hosted.main()
+
+
+def test_native_trial_rejects_changed_fixture(tmp_path):
+    fixture = tmp_path / hosted.FIXTURE_PATH
+    fixture.parent.mkdir(parents=True)
+    fixture.write_text("{}")
+    with pytest.raises(ValueError, match="fixture"):
+        hosted.plan_decision_trial(tmp_path, REQUESTED_CHECKPOINTS[0][0])
+
+
+@pytest.mark.parametrize("model", [
+    "decision-models/baseten-mammoth-27b-latest",
+    "decision-models/baseten-elephant-9b-latest",
+])
+def test_baseten_cli_uses_api_key_and_preserves_mutable_identity(model, monkeypatch, tmp_path):
+    import requests
+
+    calls = []
+
+    class Response:
+        status_code = 200
+        raw = SimpleNamespace(read=lambda *a, **k: json.dumps({"model": model, "answers": {}}).encode())
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    class Session:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, endpoint, **kwargs):
+            assert endpoint == "https://inference.baseten.co/v1/systemone"
+            assert kwargs["headers"] == {"Authorization": "Api-Key fixture-key"}
+            assert kwargs["allow_redirects"] is False
+            assert kwargs["json"]["model"] == model
+            assert set(kwargs["json"]["state"]) == {"A", "B"}
+            calls.append(kwargs["json"])
+            return Response()
+
+    monkeypatch.setattr(requests, "Session", Session)
+    monkeypatch.setenv("BASETEN_API_KEY", "fixture-key")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    output = tmp_path / "result.json"
+    args = ["hosted", "--model", model, "--root", str(ROOT), "--output", str(output),
+            "--max-requests", "36"]
+    monkeypatch.setattr(sys, "argv", args)
+    with pytest.raises(SystemExit, match="authorization"):
+        hosted.main()
+    monkeypatch.setattr(sys, "argv", args + ["--allow-hosted-public-development"])
+    hosted.main()
+    result = json.loads(output.read_text())
+    assert len(calls) == 36
+    assert result["requested_model"] == model
+    assert result["hosted_alias_mutable"] is True
+    assert result["executed_checkpoint_revision"] is None
+    assert result["scientific_qualification"] is False
+    assert "fixture-key" not in output.read_text()
+    assert result["summary"]["direct"]["abstained"] == 36
