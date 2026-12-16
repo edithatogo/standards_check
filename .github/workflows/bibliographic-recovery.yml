@@ -171,8 +171,8 @@ jobs:
           GIT_TERMINAL_PROMPT=0 timeout 90 git -C "$candidate" fetch --depth=1 https://github.com/edithatogo/searchright.git 444c5199c0887c0259fe47c3d2545b5c6b877d6d
           git -C "$candidate" checkout --detach FETCH_HEAD
           test "$(git -C "$candidate" rev-parse HEAD)" = 444c5199c0887c0259fe47c3d2545b5c6b877d6d
-          test "$(git -C "$candidate" rev-parse HEAD^{tree})" = 0929bd9b17b81d98f8b59cca2d41367f8f95aafc
-          git -C "$candidate" rev-parse HEAD HEAD^{tree} > "$output/compiler-source.txt"
+          test "$(git -C "$candidate" rev-parse 'HEAD^{tree}')" = 0929bd9b17b81d98f8b59cca2d41367f8f95aafc
+          git -C "$candidate" rev-parse HEAD 'HEAD^{tree}' > "$output/compiler-source.txt"
           sha256sum "$candidate/Cargo.lock" "$candidate/rust-toolchain.toml" >> "$output/compiler-source.txt"
           stage=locked-dependency-fetch
           rustup toolchain install 1.97.1 --profile minimal --no-self-update

@@ -1,0 +1,91 @@
+{
+  "scope": "offline_upstream_draft4_schema_execution_only",
+  "sources": [
+    {
+      "path": "cedar/template.json",
+      "git_blob": "ecc6ab2ec4f179eedaae0a50edff87c65d5da71a",
+      "repository": "metadatacenter/cedar-model-validation-library",
+      "revision": "f57f0327728164f080d25a048014dda84f0eb821",
+      "source_path": "schema/template.json",
+      "source_url": "https://github.com/metadatacenter/cedar-model-validation-library/blob/f57f0327728164f080d25a048014dda84f0eb821/schema/template.json",
+      "sha256": "d0abae1e5b4087cd64d460dd390034b3d4468961691e09c6d6bc8520e26a8bcb"
+    },
+    {
+      "path": "cedar/template-meta-schema.json",
+      "git_blob": "7495e47dd0c77f34daefe0ea8c0578daf7869caa",
+      "repository": "metadatacenter/cedar-model-validation-library",
+      "revision": "f57f0327728164f080d25a048014dda84f0eb821",
+      "source_path": "src/main/resources/template-meta-schema.json",
+      "source_url": "https://github.com/metadatacenter/cedar-model-validation-library/blob/f57f0327728164f080d25a048014dda84f0eb821/src/main/resources/template-meta-schema.json",
+      "sha256": "28fb421d67a42f757ad1626fe80bc49815bb2824b25bac556d4eb916fa42014a"
+    },
+    {
+      "path": "cedar/LICENSE.txt",
+      "git_blob": "7edfb517219a00e3aad574b3d6514eb984d79a27",
+      "repository": "metadatacenter/cedar-model-validation-library",
+      "revision": "f57f0327728164f080d25a048014dda84f0eb821",
+      "source_path": "license.txt",
+      "source_url": "https://github.com/metadatacenter/cedar-model-validation-library/blob/f57f0327728164f080d25a048014dda84f0eb821/license.txt",
+      "sha256": "3c80e54ae1cc36c110750cbc0832d91f59c9355f8b7efbfb4e4e308807c05a3b"
+    },
+    {
+      "path": "mircat/project_description_schema.json",
+      "git_blob": "e09f41a6470bc0ca6b72b6a3b1dfe403977102ba",
+      "repository": "FAIRsharing/mircat",
+      "revision": "3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f",
+      "source_path": "miaca/schema/project_description_schema.json",
+      "source_url": "https://github.com/FAIRsharing/mircat/blob/3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f/miaca/schema/project_description_schema.json",
+      "sha256": "68ade3abf10ac2dfc857402e3facba3a2992ee73ca6967df734e47cd2f86402f"
+    },
+    {
+      "path": "mircat/xref_schema.json",
+      "git_blob": "fde94581182f879c67a3b6428a3e83689481a8ee",
+      "repository": "FAIRsharing/mircat",
+      "revision": "3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f",
+      "source_path": "miaca/schema/xref_schema.json",
+      "source_url": "https://github.com/FAIRsharing/mircat/blob/3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f/miaca/schema/xref_schema.json",
+      "sha256": "dd10a21f16530727e40a793fe1f2c7894c02ac57bdb83c5a221808711ffaf706"
+    },
+    {
+      "path": "mircat/dbreference_schema.json",
+      "git_blob": "ba86dfe1285d94f230d674f2cc77845eb0c6704f",
+      "repository": "FAIRsharing/mircat",
+      "revision": "3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f",
+      "source_path": "miaca/schema/dbreference_schema.json",
+      "source_url": "https://github.com/FAIRsharing/mircat/blob/3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f/miaca/schema/dbreference_schema.json",
+      "sha256": "58b9990f62950097f10a839881a42a7763bc0ae14346fc48ffcb8cd031d410b4"
+    },
+    {
+      "path": "mircat/LICENSE",
+      "git_blob": "a2eb0ca98a28a2a638eeea6de7f90953b5a54619",
+      "repository": "FAIRsharing/mircat",
+      "revision": "3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f",
+      "source_path": "LICENSE",
+      "source_url": "https://github.com/FAIRsharing/mircat/blob/3953ebe2f7d6447deaa9acb275b4c1fb82b7fd0f/LICENSE",
+      "sha256": "fad39a30e09e586f26a237b63a349464ee4f52aa4d3a9c4daf53aad4e94f8993"
+    }
+  ],
+  "synthetic_fixtures": [
+    {
+      "path": "synthetic-cedar-template.json",
+      "derived_from": {
+        "repository": "metadatacenter/cedar-model-validation-library",
+        "revision": "f57f0327728164f080d25a048014dda84f0eb821",
+        "source_path": "src/test/resources/templates/empty-template.json",
+        "git_blob": "03d076d4934fc83776f7d50e61a83da5b6940962",
+        "source_url": "https://github.com/metadatacenter/cedar-model-validation-library/blob/f57f0327728164f080d25a048014dda84f0eb821/src/test/resources/templates/empty-template.json"
+      },
+      "changes": "Synthetic identity, name, description and held annotation; original shape retained.",
+      "sha256": "650b67a618c8b1572a5976d0beabf2bbb40b2d45d51e0c461befe210cc114159"
+    },
+    {
+      "path": "synthetic-mircat-project.json",
+      "changes": "Repository-authored synthetic MIACA project with a synthetic vocabulary reference.",
+      "sha256": "6ae4c324c806f9acd427fbe1eeb5dddf140b59531ff1d785eefe7d55afb381d9"
+    }
+  ],
+  "native_services_executed": false,
+  "canonical_packs_promoted": 0,
+  "source_base": "conductor/tracks/04-research-ecosystem/representation-snapshots",
+  "synthetic_fixture_base": "tests/fixtures/representation-comparison"
+}
