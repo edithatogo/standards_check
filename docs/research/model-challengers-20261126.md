@@ -479,7 +479,9 @@ consumer code does not duplicate the provider parser or transport.
 Every error remains an abstention in the 36-case denominator. Valid answers
 retain the full probability vector and separate `provider_confidence`. A high
 provider confidence cannot override the existing equivalence or directional
-thresholds. These values are diagnostic model outputs, without calibrated
+thresholds. Native runtime output-token counters remain nonnegative measurements;
+they are not assumed to mean generated prose or required to be zero.
+These values are diagnostic model outputs, without calibrated
 probability-of-correctness or independent reference claims. Preflight results
 cannot be evaluated as response measurements. Output records the saved source's
 execution mode separately from this evaluator's `inference_executed: false` and
@@ -489,13 +491,13 @@ ledger alone does not attest the weights that ran.
 ### Reproduce offline
 
 Python 3.12 is the existing consumer CI profile. CI checks out the shared adapter
-at immutable source revision `2e5f0620254922dde391cfd3491d1c6254cdbedf` and adds its `src` directory
+at immutable source revision `d3e55e7d641e636893ffbe14d5249ab6fbd3c41f` and adds its `src` directory
 to the test import path. The existing hash-closed Python wheel environment
 remains unchanged. To use a local checkout of that exact source:
 
 ```bash
 git clone https://github.com/edithatogo/models_lang.git ../models_lang-decisions
-git -C ../models_lang-decisions checkout --detach 2e5f0620254922dde391cfd3491d1c6254cdbedf
+git -C ../models_lang-decisions checkout --detach d3e55e7d641e636893ffbe14d5249ab6fbd3c41f
 export PYTHONPATH="$(cd ../models_lang-decisions/src && pwd)"
 python -m scripts.native_decision_development \
   --export-model baselabs/mammoth-1 --output target/mammoth.bundle.json

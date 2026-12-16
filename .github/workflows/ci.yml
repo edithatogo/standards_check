@@ -85,14 +85,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: edithatogo/models_lang
-          ref: 2e5f0620254922dde391cfd3491d1c6254cdbedf
+          ref: d3e55e7d641e636893ffbe14d5249ab6fbd3c41f
           path: target/native-decision-runtime
           persist-credentials: false
           submodules: false
       - name: Bind the shared adapter for offline decision regressions
         if: matrix.component == 'python'
         run: |
-          test "$(git -C target/native-decision-runtime rev-parse HEAD)" = "2e5f0620254922dde391cfd3491d1c6254cdbedf"
+          test "$(git -C target/native-decision-runtime rev-parse HEAD)" = "d3e55e7d641e636893ffbe14d5249ab6fbd3c41f"
           git -C target/native-decision-runtime rev-parse HEAD > target/coverage/native-decision-runtime-revision.txt
           echo "PYTHONPATH=$GITHUB_WORKSPACE/target/native-decision-runtime/src" >> "$GITHUB_ENV"
       - name: Verify the native legacy PNG to TIFF renderer

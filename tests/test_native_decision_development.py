@@ -29,7 +29,7 @@ def response_for(request, confidence=0.99):
             "type": "choice", "choice": selected, "probabilities": probabilities,
             "confidence": confidence,
         }
-    return {"model": request["model"], "answers": answers, "usage": {"input_tokens": 12}}
+    return {"model": request["model"], "answers": answers, "usage": {"input_tokens": 12, "output_tokens": 3}}
 
 
 def sample_run(bundle, bundle_bytes):
@@ -126,6 +126,7 @@ def test_saved_evaluation_keeps_errors_and_never_uses_provider_confidence_as_cor
     assert answer["probabilities"]["equivalent"] == 0.94
     assert answer["provider_confidence"] == 0.99
     assert result["records"][1]["direct"] == "abstain"
+    assert result["records"][1]["usage"]["output_tokens"] == 3
     assert result["bundle_sha256"] == hashlib.sha256(raw).hexdigest()
     assert result["run_sha256"] == hashlib.sha256(native.encode_json(run)).hexdigest()
     for record in run["records"][1:]:
