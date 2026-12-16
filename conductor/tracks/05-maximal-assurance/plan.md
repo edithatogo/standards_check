@@ -106,6 +106,8 @@ and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md
 - [ ] **T05.041** ([#162](https://github.com/edithatogo/standards_check/issues/162)) Qualify the reviewed dataset release manifest before any Hugging Face upload, including hashes, export permission, privacy and benchmark exposure.
 - [ ] **T05.042** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Complete native fuzz execution and targeted mutation evidence using existing lanes, retaining every failure and declared budget.
 - [ ] **T05.043** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Qualify maintained dependency hash closure, actual offline scanning and protected updater handover; preserve the security-fixed Scorecard pin during upstream failure.
+  The [Qodana integration receipt](qodana-20261130.md) records the supplemental
+  tracked-source scan; offline-runner and protected integration gates remain open.
 - [ ] **T05.044** ([#30](https://github.com/edithatogo/standards_check/issues/30)) Prepare versioned technical-preview release assets with reproducibility, artifact SBOM, provenance/signatures and actual consumer evidence before public release.
 - [ ] **T05.045** ([#123](https://github.com/edithatogo/standards_check/issues/123)) Qualify live website state/import/export/accessibility; adopt a new site framework only for a measured unmet documentation requirement.
 - [ ] **T05.046** ([#158](https://github.com/edithatogo/standards_check/issues/158)) Complete the prospective publication evidence bundle and venue-policy checks before preprint or manuscript submission.
