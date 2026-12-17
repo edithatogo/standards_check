@@ -285,3 +285,23 @@ existing campaign and all historical qualification receipts are preserved.
 These parent tasks remain open pending actual-head and receiving qualification
 and their existing operational gates; no new campaign or scientific acceptance
 is claimed.
+
+
+## PR #210 receiving-main integration — 17 December 2026
+
+T05.019/T05.027: main `47f2afb7b84e53771bc1066be6f8062f88344267`
+contains the reviewed #202 dependency repair. Integrate the existing #210 head
+`f97328ab01fb90284f2c1992d4104890a97db2a8` without rewriting its history:
+retain its twelve remaining immutable Harden-Runner substitutions in
+`bibliographic-recovery.yml` and `five-class-benchmark.yml`, and preserve every
+other receiving-main blob, including the repaired Python/fuzz locks and newer
+CodeQL/Rust pins. Workflow inputs, event scopes, permissions and failure behavior
+are unchanged.
+
+The unchanged receiving baseline passed the Python component of `make quick`
+(67 tests, three optional skips); the complete command stopped because cargo is
+unavailable in this executor. No Rust or experimental/model execution is claimed
+from that local run. The focused workflow source is reviewed separately; all
+applicable hosted and seven protected checks still require the actual integrated
+head. Existing offline image/runner, receiving-main, scientific, source-rights
+and release obligations remain separate and open.
