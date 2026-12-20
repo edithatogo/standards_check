@@ -520,6 +520,9 @@ catalogue enrichment/vector work retained. No duplicate owner or
 registry; source qualification #188, independent labels and same-ID
 analysis still held.
 
+T01.052/053/064 / #158: [matched classifier and role follow-up](../../../docs/research/catalogue-classifier-followup-20261126.md) retains six observed sparse cells and original fold lock; balanced logistic improves matched label recovery, explicit title roles leave 206/259 mentions unresolved. Opt-in BGE/Qwen same-fold representation x classifier comparison, pending observed inference. Retain #191/#188 roles, #192 additive supplement and independent source/reference gates; no promotion.
+
+Hosted catalogue embedding follow-up 45836556902: both pinned model assets verified, both stopped before inference on fold reconstruction mismatch across runtimes. Freeze original 719 fold assignments in compact ordered identity-bound form and verify exact prior digest and group isolation before model acquisition. Six new tests and 16 overlay tests passed, all prior case-level outcomes identical; retain both failed archives. New exact-head hosted replay required.
 
 T01.025/031/052/053/064 #111/#95/#158: #191 protected merge ede0ac97
 verified. [Role-aware manual recovery and native compiler feasibility](../../source-reconciliation/bibliographic-recovery-20261126.md#protected-integration-and-role-aware-recovery-increment-27-november).
@@ -589,6 +592,41 @@ unavailable; the three Node syntax checks passed separately. Exact-head hosted
 CI remains a receiving requirement. No model inference or credential access ran.
 
 
+T01.052/053/064 / #158 (17 December 2026), PR #195 maintenance:
+reconcile current main fbb2f2f while preserving both appended plan records and
+the current free-public-only decision-model restriction. The original coverage
+job passed 938 tests but stopped at 89.93% against the unchanged 90.50%
+repository floor. Extend ordinary regressions with matched sparse/dense
+classifier cells, unknown and untitled-row conservation, constant labels,
+exact archive/fold pins, rejected identities and invalid embeddings. All 13
+focused tests passed locally on Python 3.12.16; branch-inclusive follow-up
+module coverage rose from 34% to 93%. These fixtures are synthetic: no new
+model weights, catalogue observations or scientific reference labels. Fresh
+exact-head repository coverage, privacy, inventory, CodeQL and assurance
+remain required before integration; no threshold or reference gate changed.
+
+## PR 195 synthetic classifier regressions, 17 December 2026
+
+Reconciled PR 195 with main `fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b`.
+Added synthetic positive and rejection tests for matched classifier cells,
+unknown labels, missing titles, role candidates, fold identities and exact
+input hashes. The local 13-test suite exercises the unchanged research module
+at 93% branch-inclusive coverage. The fresh hosted job then exposed four
+missing-scikit-learn failures: the local research environment was insufficient
+evidence for the ordinary clean CI dependency closure.
+
+Declare the same research scikit-learn 1.8.0, joblib 1.5.3 and threadpoolctl
+3.6.0 versions for test-only synthetic execution. Their downloaded PyPI Linux
+wheels match the recorded SHA-256 values and BSD-3-Clause metadata. Preserve
+all 92 existing lock records; the three additions accept the existing NumPy
+and SciPy requirements. The new 95-wheel lock has SHA-256
+`a1479dbdb9fa927a9641bcb4c7019c6ae5719a58ab3e86e600830248781995e0`.
+The portable profile hash is updated; clean hash-only installation, complete
+coverage and protected CI must still pass at the new head. No runtime, model,
+catalogue-source, scientific or source-rights admission follows from these
+small synthetic regressions. The full neural research qualification stays
+opt-in and held on its existing evidence requirements.
+
 T01.025/031/052/053/064 / #111/#95/#158 (17 December 2026), PR #196:
 reconcile receiving main `fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b`,
 retaining both appended research records and the current free-public-only
@@ -602,3 +640,27 @@ merge is prepared from revision-bound Git blobs through the authenticated
 connector. Full fresh protected checks remain required before integration.
 No native compilation, provider request, source/reference qualification or
 scientific admission is inferred from these maintenance checks.
+
+
+T01.052/053/064 / #111/#158 (20 December 2026), PR #195:
+reconcile branch `084e2b65fe77e8985f8597dc3e0245987582d520` with receiving
+main `ac6c28c1bfe82c374989b19cfc217b4a8b3961e2`, preserving both histories.
+The two conflicts are limited to the Linux CPython 3.12 CI wheel lock and its
+input hashes. Retain all 92 regenerated receiving-main wheel records exactly,
+including the security/tool updates, and the three unchanged classifier test
+wheels from this branch. Regenerate the three input hashes from the combined
+requirements. The resulting 95-wheel closure installed in a fresh Python
+3.12.16 environment with binary-only hash enforcement; `pip check` and the
+offline, no-dependency dry run of all three declarations passed. All 13 focused
+catalogue-follow-up tests passed; Markdown, the 57-item index and offline
+Conductor checks passed. The pre-change quick profile passed 67 tests with
+three optional skips, then stopped at unavailable Cargo. The complete quick
+and full hosted gates remain unqualified locally.
+
+Lock SHA-256: `d53be621990b6a721d74a83d98adef85fc65ead83c006957568d34580d9c2e7b`.
+Input-manifest SHA-256: `59d1003c1a84128c0bd489cb15753368a18ad51afd7eaec3331eaa5c07e4b2cf`.
+Classifier source, synthetic cases, original folds/model pins, measured results,
+coverage floors and source/scientific holds are unchanged. Require fresh protected
+checks on this merged candidate and actual receiving-main evidence; historical
+success on the old branch is not current qualification. No model run or scientific
+promotion is inferred from this dependency-conflict repair.
