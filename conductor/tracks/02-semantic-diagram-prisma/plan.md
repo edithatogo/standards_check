@@ -121,3 +121,25 @@ and native CST/WFST, Typst and LaTeX scope as outstanding.
 ## Orthogonal reference and experiment follow-up — 26 November 2026
 
 T02.060 and T02.041-043: candidate bounded two-arm trial recipe/CLI reuses the scene renderer; allocation, receipt, follow-up and analysis counts are distinct partitions. Candidate native Typst, LaTeX and weighted transducer probe remains outside the maintained Cargo graph pending lock and qualification. E18-E20 remain planned.
+
+T02.060 / #158 (17 December 2026), PR #181 integration maintenance:
+reconcile current main fbb2f2f59370bb7d7191dcb107f8d19bb850ab7b. Preserve
+the exact isolated candidate source, four direct versions and candidate lock
+SHA-256 20f995abbc9e34022e94d4dbd8f85183df6dcb29ad301feaece676a63b52ed92.
+Local static verification confirms 87 checksum-bound registry packages and
+the four exact pins. Cargo is unavailable locally, so no new local native
+execution is claimed. Require fresh hosted policy, compilation and two
+synthetic tests, plus all seven protected repository contexts. Historical
+E18 results remain separate; this integration cannot admit production
+dependencies, general normalization, source rights or scientific validity.
+
+
+### Native-format advisory follow-up — 17 December 2026
+
+Current-head run 49913638942 reached the unchanged dependency gate and rejected
+candidate serde_json 1.0.154 under three published RustSec advisories. A precise
+isolated lock update selects patched 1.0.157; the workflow hash binds the new
+candidate. All four direct pins, other package records, source, root graph and
+deny policy remain unchanged. Details and both lock identities are retained in
+`experiments/native-format-qualification/qualification.md`. Actual fresh policy,
+Rust 1.100.0 compilation and offline synthetic execution are still open gates.

@@ -45,9 +45,6 @@ jobs:
       API_MIN_BRANCHES: "95"
       PROFILE_BASELINE_REVISION: ${{ github.event.pull_request.base.sha || github.event.before }}
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -80,6 +77,21 @@ jobs:
           "$ci_python" -m pip freeze > target/coverage/ci-python-environment.txt
           sha256sum requirements/ci-python312-linux-x86_64.lock.txt requirements/ci-python312-linux-x86_64.inputs.sha256 > target/coverage/ci-python-lock.sha256
           echo "$RUNNER_TEMP/standardflow-ci-python/bin" >> "$GITHUB_PATH"
+      - name: Check out pinned native decision contract
+        if: matrix.component == 'python'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: ae72bcc2c39e2ea91319af5b11e29d69547ec987
+          path: target/native-decision-runtime
+          persist-credentials: false
+          submodules: false
+      - name: Bind the shared adapter for offline decision regressions
+        if: matrix.component == 'python'
+        run: |
+          test "$(git -C target/native-decision-runtime rev-parse HEAD)" = "ae72bcc2c39e2ea91319af5b11e29d69547ec987"
+          git -C target/native-decision-runtime rev-parse HEAD > target/coverage/native-decision-runtime-revision.txt
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/target/native-decision-runtime/src" >> "$GITHUB_ENV"
       - name: Verify the native legacy PNG to TIFF renderer
         if: matrix.component == 'python'
         run: |
@@ -237,7 +249,7 @@ jobs:
       - if: matrix.component == 'rust'
         uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
         with:
-          toolchain: "1.100.0"
+          toolchain: "1.100.1"
           components: llvm-tools-preview,rustfmt,clippy
       - name: Install pinned Rust measurement tool
         if: matrix.component == 'rust'
@@ -252,7 +264,7 @@ jobs:
           cargo llvm-cov --workspace --all-targets --all-features --locked --lcov --output-path target/coverage/rust.lcov --fail-under-lines "$RUST_MIN_LINES" 2>&1 | tee target/coverage/tests.log
           cargo llvm-cov report --json --summary-only --output-path target/coverage/rust-summary.json
       - if: matrix.component == 'api'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: Measure the maintained API
@@ -341,17 +353,13 @@ jobs:
       RUST_BACKTRACE: "1"
     steps:
       # Audit mode supports GitHub-hosted Linux, macOS and Windows runners.
-      - name: Audit runner activity on each supported platform
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           submodules: false
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: rustfmt,clippy
       - name: Test all workspace targets and features
         run: cargo test --workspace --all-targets --all-features --locked
@@ -382,9 +390,6 @@ jobs:
           - component: api
             report: api.lcov
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -415,9 +420,6 @@ jobs:
       contents: read
       issues: read
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -425,7 +427,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: Install pinned code, prose and workflow linters
@@ -479,9 +481,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -489,7 +488,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: Install locked boundary-test dependencies
@@ -513,9 +512,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: low
@@ -527,11 +523,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Require each applicable local assurance check
         env:
           COVERAGE: ${{ needs.coverage.result }}

@@ -97,6 +97,11 @@ implementation revision. See [verification](verification.md) and [metadata](meta
 See [current programme receipt](../01-canonical-standard-pack/representation-programme-20261124.md)
 and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md).
 
+T05.026/T05.037 / #31 (16 December 2026): the
+[pinned alint bootstrap repair](alint-bootstrap-20261216.md) retains the existing
+release and checks after the upstream repository move. Local installer, lint and
+failure-path regressions passed; hosted acceptance remains revision-specific.
+
 ## 25 November: repository maturity programme
 
 - [x] **T05.037** ([#31](https://github.com/edithatogo/standards_check/issues/31)) Enforce qualified formatting, static lint, typing, security lint and author-prose checks through required CI and local hooks; evaluate dead-code analysis and record its findings and gate decision.
@@ -106,6 +111,8 @@ and [publication protocol](../../../docs/research/publication-protocol.v0.1.0.md
 - [ ] **T05.041** ([#162](https://github.com/edithatogo/standards_check/issues/162)) Qualify the reviewed dataset release manifest before any Hugging Face upload, including hashes, export permission, privacy and benchmark exposure.
 - [ ] **T05.042** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Complete native fuzz execution and targeted mutation evidence using existing lanes, retaining every failure and declared budget.
 - [ ] **T05.043** ([#30](https://github.com/edithatogo/standards_check/issues/30), [#116](https://github.com/edithatogo/standards_check/issues/116)) Qualify maintained dependency hash closure, actual offline scanning and protected updater handover; preserve the security-fixed Scorecard pin during upstream failure.
+  The [Qodana integration receipt](qodana-20261130.md) records the supplemental
+  tracked-source scan; offline-runner and protected integration gates remain open.
 - [ ] **T05.044** ([#30](https://github.com/edithatogo/standards_check/issues/30)) Prepare versioned technical-preview release assets with reproducibility, artifact SBOM, provenance/signatures and actual consumer evidence before public release.
 - [ ] **T05.045** ([#123](https://github.com/edithatogo/standards_check/issues/123)) Qualify live website state/import/export/accessibility; adopt a new site framework only for a measured unmet documentation requirement.
 - [ ] **T05.046** ([#158](https://github.com/edithatogo/standards_check/issues/158)) Complete the prospective publication evidence bundle and venue-policy checks before preprint or manuscript submission.
@@ -272,3 +279,35 @@ no adoption, no new registry or gate change; #95/#111/#188/T05.049 remain open.
 #185 receiving reconciliation: main d8384d5a incorporates #184 and #186; append-only Track 05 additions conserved from both branches. All prior experimental and corrected source/test blobs unchanged. Exact corrected predecessor ad2d9840 passed all seven required contexts, CodeQL and patch/component coverage; fresh checks required on receiving head. Protected auto-merge retained.
 
 #185 receiving reconciliation: preserve #190's parent-first policy result at main 2d011db1 and the corrected co-extraction controls. Exact scientific holds unchanged; protected auto-merge and fresh checks required.
+
+
+## Dependency review follow-up — 17 December 2026
+
+T05.029/T05.043: [native fuzz-workspace dependency repair](fuzz-dependency-repair-20261217.json)
+updates the independently locked serde family to 1.0.230 and serde_json to 1.0.157.
+Cargo generated the four-package change; locked metadata, the unchanged cargo-deny
+policy and native compilation passed. The exact libfuzzer pin, advisory policy,
+existing campaign and all historical qualification receipts are preserved.
+These parent tasks remain open pending actual-head and receiving qualification
+and their existing operational gates; no new campaign or scientific acceptance
+is claimed.
+
+
+## PR #210 receiving-main integration — 17 December 2026
+
+T05.019/T05.027: main `47f2afb7b84e53771bc1066be6f8062f88344267`
+contains the reviewed #202 dependency repair. Integrate the existing #210 head
+`f97328ab01fb90284f2c1992d4104890a97db2a8` without rewriting its history:
+retain its twelve remaining immutable Harden-Runner substitutions in
+`bibliographic-recovery.yml` and `five-class-benchmark.yml`, and preserve every
+other receiving-main blob, including the repaired Python/fuzz locks and newer
+CodeQL/Rust pins. Workflow inputs, event scopes, permissions and failure behavior
+are unchanged.
+
+The unchanged receiving baseline passed the Python component of `make quick`
+(67 tests, three optional skips); the complete command stopped because cargo is
+unavailable in this executor. No Rust or experimental/model execution is claimed
+from that local run. The focused workflow source is reviewed separately; all
+applicable hosted and seven protected checks still require the actual integrated
+head. Existing offline image/runner, receiving-main, scientific, source-rights
+and release obligations remain separate and open.
