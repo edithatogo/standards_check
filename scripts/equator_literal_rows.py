@@ -507,13 +507,10 @@ def tripod_marker_comparison(reference, observed, expected):
                 note_references=ref["note_references"],
                 observed_sha256=row.get("requirement_sha256"),
             )
-            if (
-                all(
-                    entry.get(key)
-                    for key in ("literal_anchor", "requirement_anchor", "observed_sha256")
-                )
-                and row.get("identifier_anchor")
-            ):
+            if all(
+                entry.get(key)
+                for key in ("literal_anchor", "requirement_anchor", "observed_sha256")
+            ) and row.get("identifier_anchor"):
                 if entry["observed_sha256"] == ref["display_content_sha256"]:
                     entry["status"] = "display_content_equal"
                 elif (
@@ -594,7 +591,9 @@ def strobe_compound_comparison(structure, reference):
                 "item_id": ref["item_id"],
                 "printed_id": ref["printed_id"],
                 "status": (
-                    "candidate_content_matches" if pairs and all(p["equal"] for p in pairs) else "held"
+                    "candidate_content_matches"
+                    if pairs and all(p["equal"] for p in pairs)
+                    else "held"
                 ),
                 "expected_subitems": len(expected),
                 "candidate_groups": candidates,
