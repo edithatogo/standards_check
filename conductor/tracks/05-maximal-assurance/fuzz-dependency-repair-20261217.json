@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-17",
+  "scope": "T05.029/T05.043 isolated fuzz-workspace dependency repair",
+  "base_commit": "9414a3e0fc7de82643cb66ec2e4a7a93360b51f1",
+  "old_lock_sha256": "68de4a21ca9728bdb8329dce00e9278d1d6609adb2c5c2cf7fa9eab0e477dbce",
+  "lock_sha256": "9ca271f893b9fd2956f0be81d4af55638c7fd94f8bb99398da284d7f86289737",
+  "generator": {
+    "cargo": "1.100.1",
+    "rustc": "1.100.1",
+    "host": "x86_64-unknown-linux-gnu",
+    "command": "cargo update --manifest-path fuzz/Cargo.toml -p serde -p serde_core -p serde_derive -p serde_json"
+  },
+  "changes": {
+    "serde": [
+      "1.0.229",
+      "1.0.230"
+    ],
+    "serde_core": [
+      "1.0.229",
+      "1.0.230"
+    ],
+    "serde_derive": [
+      "1.0.229",
+      "1.0.230"
+    ],
+    "serde_json": [
+      "1.0.154",
+      "1.0.157"
+    ]
+  },
+  "reason": "The independent fuzz workspace retained a yanked serde family and serde_json versions rejected by the existing advisory policy, even though the root workspace had been updated.",
+  "validation": [
+    {
+      "command": "cargo metadata --locked --manifest-path fuzz/Cargo.toml --format-version 1",
+      "result": "pass",
+      "packages": 62
+    },
+    {
+      "command": "cargo-deny --manifest-path fuzz/Cargo.toml --all-features --locked check",
+      "result": "pass",
+      "tool_version": "0.22.0",
+      "release_archive_sha256": "98c56e6a408bfa5c3c60744b6015aaa6aa08f743fdeb88386d06fca035bb1786",
+      "advisory_database_commit": "34c4348eb368207fb6b5322181ae126a39881ce6",
+      "categories": {
+        "advisories": "ok",
+        "bans": "ok",
+        "licenses": "ok",
+        "sources": "ok"
+      },
+      "warnings": "Existing path-dependency wildcard and unused licence allowances remain warnings under the unchanged policy."
+    },
+    {
+      "command": "cargo check --locked --manifest-path fuzz/Cargo.toml",
+      "result": "pass",
+      "scope": "Compiles the fuzz workspace and standardflow-core without executing a fuzz campaign."
+    }
+  ],
+  "preserved": [
+    "Exact libfuzzer-sys 0.4.13 pin",
+    "deny.toml including its empty advisory ignore list",
+    "Dated nightly and all existing hosted campaign limits",
+    "Historical qualification receipts and independent scientific/source gates"
+  ],
+  "remaining": [
+    "All applicable checks on the actual published head",
+    "Receiving-main qualification after a normal protected merge",
+    "Existing optional-kernel comparison and operational programme gates"
+  ],
+  "limitations": [
+    "The rustup installer was interrupted by resource exhaustion; verified direct cargo/rustc 1.100.1 binaries were used successfully.",
+    "This receipt records native dependency policy and compilation only, not a new fuzz campaign or programme completion."
+  ]
+}
