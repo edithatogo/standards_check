@@ -412,16 +412,6 @@ jobs:
         run: |
           test "$(cat target/coverage/commit.txt)" = "$(git rev-parse HEAD)"
           sha256sum --check target/coverage/report.sha256
-      - name: Upload one explicit report with OIDC
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          use_oidc: true
-          version: v11.3.2
-          files: target/coverage/${{ matrix.report }}
-          flags: ${{ matrix.component }}
-          disable_search: true
-          disable_telem: true
-          fail_ci_if_error: true
 
   workflow-policy:
     runs-on: ubuntu-24.04
