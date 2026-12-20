@@ -625,3 +625,27 @@ merge is prepared from revision-bound Git blobs through the authenticated
 connector. Full fresh protected checks remain required before integration.
 No native compilation, provider request, source/reference qualification or
 scientific admission is inferred from these maintenance checks.
+
+
+T01.052/053/064 / #111/#158 (20 December 2026), PR #195:
+reconcile branch `084e2b65fe77e8985f8597dc3e0245987582d520` with receiving
+main `ac6c28c1bfe82c374989b19cfc217b4a8b3961e2`, preserving both histories.
+The two conflicts are limited to the Linux CPython 3.12 CI wheel lock and its
+input hashes. Retain all 92 regenerated receiving-main wheel records exactly,
+including the security/tool updates, and the three unchanged classifier test
+wheels from this branch. Regenerate the three input hashes from the combined
+requirements. The resulting 95-wheel closure installed in a fresh Python
+3.12.16 environment with binary-only hash enforcement; `pip check` and the
+offline, no-dependency dry run of all three declarations passed. All 13 focused
+catalogue-follow-up tests passed; Markdown, the 57-item index and offline
+Conductor checks passed. The pre-change quick profile passed 67 tests with
+three optional skips, then stopped at unavailable Cargo. The complete quick
+and full hosted gates remain unqualified locally.
+
+Lock SHA-256: `d53be621990b6a721d74a83d98adef85fc65ead83c006957568d34580d9c2e7b`.
+Input-manifest SHA-256: `59d1003c1a84128c0bd489cb15753368a18ad51afd7eaec3331eaa5c07e4b2cf`.
+Classifier source, synthetic cases, original folds/model pins, measured results,
+coverage floors and source/scientific holds are unchanged. Require fresh protected
+checks on this merged candidate and actual receiving-main evidence; historical
+success on the old branch is not current qualification. No model run or scientific
+promotion is inferred from this dependency-conflict repair.

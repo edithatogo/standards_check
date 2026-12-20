@@ -273,3 +273,35 @@ no adoption, no new registry or gate change; #95/#111/#188/T05.049 remain open.
 #185 receiving reconciliation: main d8384d5a incorporates #184 and #186; append-only Track 05 additions conserved from both branches. All prior experimental and corrected source/test blobs unchanged. Exact corrected predecessor ad2d9840 passed all seven required contexts, CodeQL and patch/component coverage; fresh checks required on receiving head. Protected auto-merge retained.
 
 #185 receiving reconciliation: preserve #190's parent-first policy result at main 2d011db1 and the corrected co-extraction controls. Exact scientific holds unchanged; protected auto-merge and fresh checks required.
+
+
+## Dependency review follow-up — 17 December 2026
+
+T05.029/T05.043: [native fuzz-workspace dependency repair](fuzz-dependency-repair-20261217.json)
+updates the independently locked serde family to 1.0.230 and serde_json to 1.0.157.
+Cargo generated the four-package change; locked metadata, the unchanged cargo-deny
+policy and native compilation passed. The exact libfuzzer pin, advisory policy,
+existing campaign and all historical qualification receipts are preserved.
+These parent tasks remain open pending actual-head and receiving qualification
+and their existing operational gates; no new campaign or scientific acceptance
+is claimed.
+
+
+## PR #210 receiving-main integration — 17 December 2026
+
+T05.019/T05.027: main `47f2afb7b84e53771bc1066be6f8062f88344267`
+contains the reviewed #202 dependency repair. Integrate the existing #210 head
+`f97328ab01fb90284f2c1992d4104890a97db2a8` without rewriting its history:
+retain its twelve remaining immutable Harden-Runner substitutions in
+`bibliographic-recovery.yml` and `five-class-benchmark.yml`, and preserve every
+other receiving-main blob, including the repaired Python/fuzz locks and newer
+CodeQL/Rust pins. Workflow inputs, event scopes, permissions and failure behavior
+are unchanged.
+
+The unchanged receiving baseline passed the Python component of `make quick`
+(67 tests, three optional skips); the complete command stopped because cargo is
+unavailable in this executor. No Rust or experimental/model execution is claimed
+from that local run. The focused workflow source is reviewed separately; all
+applicable hosted and seven protected checks still require the actual integrated
+head. Existing offline image/runner, receiving-main, scientific, source-rights
+and release obligations remain separate and open.
