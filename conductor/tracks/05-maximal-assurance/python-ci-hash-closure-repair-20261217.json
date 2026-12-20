@@ -1,0 +1,35 @@
+{
+  "head": "1e9f6ece75f9f9b32a5ee32a0da1b134a80a69e4",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "target": "Ubuntu24.04 x86_64 CPython3.12-compatible manylinux wheels; final Ubuntu CI pending",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "bootstrap_pip": "pip 26.3 from /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pip (python 3.12)",
+  "proof_pip": "pip 26.3 from /tmp/review-go-policy/standards-hash-proof/lib/python3.12/site-packages/pip (python 3.12)",
+  "wheel_count": 92,
+  "files": {
+    "requirements/ci-python312-linux-x86_64.lock.txt": "825253b8a875bb02444745940ce528998e9f24da7171da23d0a77a71967345ad",
+    "requirements/ci-python312-linux-x86_64.inputs.sha256": "23e6fdb5118f339d8dce82ef1e9ca6acf4a1a130b58195ca38cc9eda2d036aa0"
+  },
+  "passed": [
+    "native pip resolution",
+    "three-profile union consistency",
+    "downloaded wheel bytes/metadata",
+    "fresh native hash-checked installation",
+    "pip check",
+    "three offline profile proofs",
+    "stale-input rejection",
+    "wrong-wheel-hash rejection",
+    "missing-closure-member rejection"
+  ],
+  "remaining": [
+    "exact committed-head Ubuntu coverage",
+    "protected/inventory gates",
+    "receiving-main acceptance"
+  ],
+  "quick_python": {
+    "tests": 67,
+    "skipped": 3,
+    "result": "passed",
+    "full_make_quick": "not completed: cargo unavailable"
+  }
+}
