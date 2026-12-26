@@ -14,7 +14,7 @@ on:
       - .github/workflows/regenerate-python-lock.yml
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: regenerate-python-lock-${{ github.ref }}
@@ -29,10 +29,13 @@ jobs:
     name: regenerate lock closure
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
         with:
           ref: ${{ github.ref }}
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.0.0
         with:
           python-version: "3.12"
@@ -84,6 +87,10 @@ jobs:
           /tmp/lock-venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements/ci-python312-linux-x86_64.lock.txt
           /tmp/lock-venv/bin/python -m pip install --dry-run --no-index --no-deps -r requirements/python-tests.txt -r requirements/legacy-standardflow.txt -r requirements/assurance-tools.txt
       - name: Commit the regenerated lock to this branch
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -94,4 +101,4 @@ jobs:
             exit 0
           fi
           git commit -m "ci: regenerate Python 3.12 lock closure from declared profiles"
-          git push origin "HEAD:${{ github.ref_name }}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git" "HEAD:${BRANCH_NAME}"
