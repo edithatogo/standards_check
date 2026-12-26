@@ -40,7 +40,7 @@ negative result; candidate code and a registered experiment are not a result.
 ## Verified receiving archive and subsequent candidate checks
 
 The receiving Python coverage ZIP [15098444822](https://github.com/edithatogo/standards_check/actions/runs/45783379768/artifacts/15098444822)
-was downloaded and SHA-256 verified against the API: `e646e3422c2ff5579b358539a195f96b82a04eeed1a1365b5ac35189a00e314f`.
+was downloaded and SHA-256 verified against the API: .
 Its commit.txt identifies d88f787ffd4647117bca4ca400cbb68d95197d40.
 
 - petri-net-qualification.json SHA-256 `ea629e6e5bdf4bcc83929ec777955badf477b643cc040f08eaa5044676b9676b`:
