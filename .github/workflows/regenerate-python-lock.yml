@@ -65,8 +65,9 @@ jobs:
               assert filename.endswith(".whl"), filename
               digest = info["archive_info"]["hash"].removeprefix("sha256=")
               assert re.fullmatch(r"[0-9a-f]{64}", digest), (name, digest)
+              # PEP 503 normalised name, matching the existing lock style.
               key = re.sub(r"[-_.]+", "-", name).lower()
-              entry = f"{name}=={version} --hash=sha256:{digest}"
+              entry = f"{key}=={version} --hash=sha256:{digest}"
               previous = entries.setdefault(key, entry)
               assert previous == entry, (previous, entry)
           lines = header + [entries[key] for key in sorted(entries)]
