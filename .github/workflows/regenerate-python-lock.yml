@@ -1,11 +1,17 @@
 # Regenerates the hash-pinned CPython 3.12 Linux x86_64 wheel closure
 # from the three declared requirement profiles, verifies it exactly the
 # way Assurance does, and commits the result back to the dispatched
-# branch. Manual dispatch only; see CONTRIBUTING.md (Dependency locks).
+# branch. Manual dispatch, or a push touching this file on the
+# regeneration branch; see CONTRIBUTING.md (Dependency locks).
 name: Regenerate Python lock
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/regenerate-python-lock-closure
+    paths:
+      - .github/workflows/regenerate-python-lock.yml
 
 permissions:
   contents: write
