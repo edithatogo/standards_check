@@ -1,0 +1,90 @@
+# Regenerates the hash-pinned CPython 3.12 Linux x86_64 wheel closure
+# from the three declared requirement profiles, verifies it exactly the
+# way Assurance does, and commits the result back to the dispatched
+# branch. Manual dispatch only; see CONTRIBUTING.md (Dependency locks).
+name: Regenerate Python lock
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-python-lock-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  regenerate:
+    name: regenerate lock closure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Resolve the declared profiles natively
+        run: |
+          set -euo pipefail
+          python --version
+          python -m pip --version
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/pip-report.json -r requirements/python-tests.txt -r requirements/legacy-standardflow.txt -r requirements/assurance-tools.txt
+      - name: Write the hash-pinned lock and input digests
+        run: |
+          set -euo pipefail
+          python - <<'PYEOF'
+          import json
+          import re
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          lock = Path("requirements/ci-python312-linux-x86_64.lock.txt")
+          header = lock.read_text(encoding="utf-8").splitlines()[:4]
+          assert all(line.startswith("#") for line in header), header
+          report = json.loads(Path("/tmp/pip-report.json").read_text(encoding="utf-8"))
+          entries = {}
+          for item in report["install"]:
+              name = item["metadata"]["name"]
+              version = item["metadata"]["version"]
+              info = item["download_info"]
+              url = info["url"]
+              filename = urlparse(url).path.rsplit("/", 1)[-1]
+              assert filename.endswith(".whl"), filename
+              digest = info["archive_info"]["hash"].removeprefix("sha256=")
+              assert re.fullmatch(r"[0-9a-f]{64}", digest), (name, digest)
+              key = re.sub(r"[-_.]+", "-", name).lower()
+              entry = f"{name}=={version} --hash=sha256:{digest}"
+              previous = entries.setdefault(key, entry)
+              assert previous == entry, (previous, entry)
+          lines = header + [entries[key] for key in sorted(entries)]
+          lock.write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          print(f"wrote {len(entries)} pinned wheels to {lock}")
+          PYEOF
+          sha256sum requirements/python-tests.txt requirements/legacy-standardflow.txt requirements/assurance-tools.txt > requirements/ci-python312-linux-x86_64.inputs.sha256
+          sha256sum --check requirements/ci-python312-linux-x86_64.inputs.sha256
+          git --no-pager diff --stat
+      - name: Verify the regenerated closure as Assurance does
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/lock-venv
+          /tmp/lock-venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements/ci-python312-linux-x86_64.lock.txt
+          /tmp/lock-venv/bin/python -m pip install --dry-run --no-index --no-deps -r requirements/python-tests.txt -r requirements/legacy-standardflow.txt -r requirements/assurance-tools.txt
+      - name: Commit the regenerated lock to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add requirements/ci-python312-linux-x86_64.lock.txt requirements/ci-python312-linux-x86_64.inputs.sha256
+          if git diff --cached --quiet; then
+            echo "Lock closure already up to date; nothing to commit."
+            exit 0
+          fi
+          git commit -m "ci: regenerate Python 3.12 lock closure from declared profiles"
+          git push origin "HEAD:${{ github.ref_name }}"
