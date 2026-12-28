@@ -31,3 +31,17 @@ def test_dependency_dashboard_is_not_an_approval_gate():
     assert config["vulnerabilityAlerts"]["dependencyDashboardApproval"] is False
     assert config["prConcurrentLimit"] == 1
 
+
+def test_maintenance_pr_checks_are_read_only_and_model_use_requires_owner_dispatch():
+    path = ROOT / ".github/workflows/local-agent-maintenance.yml"
+    workflow = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    quick = workflow["jobs"]["quick"]
+    assert quick["if"] == "github.event_name == 'pull_request'"
+    assert quick["permissions"] == {"contents": "read"}
+    assert "make quick" in quick["steps"][-1]["run"]
+    maintenance = workflow["jobs"]["maintain"]
+    assert "github.event_name == 'workflow_dispatch'" in maintenance["if"]
+    assert "github.actor_id == github.repository_owner_id" in maintenance["if"]
+    inputs = workflow["on"]["workflow_dispatch"]["inputs"]
+    assert inputs["dry_run"]["default"] == "true"
+    assert inputs["allow_write_branch"]["default"] == "false"

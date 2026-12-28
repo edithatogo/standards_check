@@ -437,9 +437,9 @@ jobs:
           python -m pip install --disable-pip-version-check --no-deps -r requirements/assurance-tools.txt
           python -m pip check
           curl --fail --location --silent --show-error --max-time 90 \
-            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_linux_amd64.tar.gz \
             --output "$RUNNER_TEMP/actionlint.tar.gz"
-          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          echo "6bfe0f49f0e108b9b23732baf7de63bfa4d89174fa40f9cb98feb9676df3318f  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
           curl --fail --location --silent --show-error --max-time 90 \
             --max-redirs 3 --max-filesize 50000000 --proto '=https' --proto-redir '=https' \
