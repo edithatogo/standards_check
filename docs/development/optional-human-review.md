@@ -31,9 +31,14 @@ or a privileged workflow to bypass branch rules.
 
 ## Workflow inventory and changes
 
-All 18 checked-in workflow files have automatic event triggers; the foundation
-workflow alone lacked explicit workflow dispatch. Add it and test automatic
-triggers and dispatch availability for the maintained workflow inventory.
+The workflow inventory test requires an automatic trigger and manual dispatch
+for every workflow. Pull requests that change the maintenance caller or its
+validation commands run the quick profile and document checks with read-only
+access. Only an owner dispatch from the public default branch can run the
+[local maintenance agent](https://github.com/edithatogo/repository-standards/blob/06cbb4d763719f0ef00ea22b519c9f496482b8de/docs/local-agentic-maintenance-standard.md).
+Preview the patch first. Publishing a new branch requires turning off dry run
+and explicitly enabling branch writes. The existing PR gates still apply.
+Actionlint 1.17.1 checks cache access on both reusable workflow calls.
 The GitHub Actions run/job logs, annotations, artifacts and step summaries are
 the native optional review surface. A manual dispatch is also an API entrypoint
 for authorized automation, not a requirement that a person clicks a button.

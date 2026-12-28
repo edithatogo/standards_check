@@ -5,6 +5,12 @@
 name: Local agent maintenance
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/local-agent-maintenance.yml
+      - Makefile
+      - scripts/validate_md.sh
+      - scripts/validate_index.sh
   workflow_dispatch:
     inputs:
       task_type:
@@ -35,8 +41,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  quick:
+    name: Validate maintenance checks
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make quick && bash scripts/validate_md.sh && bash scripts/validate_index.sh && git diff --check
+
   maintain:
     if: >-
+      github.event_name == 'workflow_dispatch' &&
       github.event.repository.private == false &&
       github.repository_owner_id == '15080672' &&
       github.actor_id == github.repository_owner_id &&
