@@ -311,3 +311,26 @@ from that local run. The focused workflow source is reviewed separately; all
 applicable hosted and seven protected checks still require the actual integrated
 head. Existing offline image/runner, receiving-main, scientific, source-rights
 and release obligations remain separate and open.
+
+## PR workflow coverage, 26 December 2026
+
+T05.051 / [#31](https://github.com/edithatogo/standards_check/issues/31).
+At `4e2bd5856708c1daa0e0456f00497f5f2648ddf9` the conflict observer watched
+an issue workflow and a path-filtered dependency check. Both remain in place.
+The additional `Privacy and secrets` trigger covers ordinary PRs. GitHub
+reported two active registrations named `Assurance`, so that name could not
+identify a unique trigger. The observer retains read access, its source
+revision and the schedule.
+
+Before and after the workflow edit, `make quick` ran 67 Python tests with
+three optional reference skips, checked Rust formatting on 1.101.0 and
+checked JavaScript syntax. Actionlint 1.7.12 passed across the workflows.
+Markdown and the 57-entry index passed their validators. Hosted checks,
+protected integration and receiving event evidence remain open. A rollback
+removes only the additional workflow name.
+
+Live readback verified the ownership and reverse links for 215 plan items
+and 19 issues. A separate test of actionlint 1.17.1 reported the same missing
+cache limit on the original and updated caller. The repository's pinned
+1.7.12 rejects that key. Keep the cache policy and pinned tool unchanged
+pending a compatible workflow lint upgrade.
