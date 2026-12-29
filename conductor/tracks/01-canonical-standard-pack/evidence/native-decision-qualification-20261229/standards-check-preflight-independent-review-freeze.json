@@ -1,0 +1,81 @@
+{
+  "reviewer": "/root/consumer_d03",
+  "author": "/root/science_reconciliation",
+  "status": "source review accepted after R1 resolved; hosted and receiving gates pending",
+  "native_execution_count": 0,
+  "saved_response_evaluation_count": 0,
+  "files": [
+    {
+      "name": "standards-check-preflight-independent-review.md",
+      "bytes": 11218,
+      "sha256": "d2a2cf1f772357ae913273e770d045411b221c4c321e73c63e7af54fd3cfbd5a"
+    },
+    {
+      "name": "standards-check-preflight-independent-identities.json",
+      "bytes": 2935,
+      "sha256": "2c43268691d7d155b2b805b79527002fdaa25b6135ea476650ad61aabadac74a"
+    },
+    {
+      "name": "standards-check-preflight-independent-negative-cases.json",
+      "bytes": 1008,
+      "sha256": "e69787df55676d3cb8b81cfe3891f409ba661c4c785425b5a2bebc62ec83439b"
+    },
+    {
+      "name": "standards-check-preflight-independent-final-identities.json",
+      "bytes": 2539,
+      "sha256": "1e2e56c9cfcad2445299e99d8b1ef39b3e30b7a837e70a64ef1e60ae5d41fc57"
+    },
+    {
+      "name": "standards-check-preflight-independent-final-checks.json",
+      "bytes": 1764,
+      "sha256": "56e1d15ff0b9036efc8ccb08d6d229f0ba18e1315f10971bf358b40377aa2c2c"
+    },
+    {
+      "name": "standards-check-preflight-independent-static-checks.json",
+      "bytes": 1266,
+      "sha256": "7f58db5b1f48ade61512ceb6eaa4ee01cb043670b654c772495ddeb407e0bff7"
+    },
+    {
+      "name": "standards-check-preflight-independent-compatibility.log",
+      "bytes": 106,
+      "sha256": "016fcc65b750d9737e72a536fe3e4383a1a250ff6357910ff358bb8a4f69627d"
+    },
+    {
+      "name": "standards-check-preflight-independent-workflow-unittest.log",
+      "bytes": 2284,
+      "sha256": "a64f85d1b05bd0187b279733fb848884103d505cb1afc5b034c9434daae6d04d"
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "experiments/native-decision-qualification/preflight.py",
+      "bytes": 7358,
+      "sha256": "25520d6eddd971033e3ebcaacfa12d55f9fd45a76e7ba283d9b4b393bac68e4d",
+      "git_blob": "bbe9c7f623bb9b304e8e78c38fe9c833c29914e0"
+    },
+    {
+      "path": "experiments/native-decision-qualification/test_preflight.py",
+      "bytes": 12248,
+      "sha256": "e1f589d5c5f583e56b5cde1d8934e746b7c9ba104ecb79c2afbcfc40fdc28578",
+      "git_blob": "d0f41317212f376ae971ec5342454d54f05529cd"
+    },
+    {
+      "path": "experiments/native-decision-qualification/README.md",
+      "bytes": 6517,
+      "sha256": "cd87952a81d276cc3adcf77d4b888fb8a9acf43411610042fad97b04b4fc68bd",
+      "git_blob": "cf1a064c6154d0b656d6156e913bc4d1edfab5e0"
+    },
+    {
+      "path": ".github/workflows/native-decision-qualification.yml",
+      "bytes": 3334,
+      "sha256": "ac966eaef9015346add136a3848992336b3be12840f5110a9f917c1fa900acfc",
+      "git_blob": "5d796add044919dcf0b055f10c67c1f61deaadf1"
+    },
+    {
+      "path": "conductor/tracks/01-canonical-standard-pack/plan.md",
+      "bytes": 73216,
+      "sha256": "29b666070e99173c95c05e60724522c17f3b2887a4301539f75b6f2c524bf772",
+      "git_blob": "fb548c6c328e2acb1c5c621fad50f0aab0c5e580"
+    }
+  ]
+}
