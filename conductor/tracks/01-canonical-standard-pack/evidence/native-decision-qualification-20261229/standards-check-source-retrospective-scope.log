@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/d0fb80ffd22f/standards-check-qualification-preflight/scripts/review_source_receipts.py", line 277, in <module>
+    main()
+  File "/workspace/scratch/d0fb80ffd22f/standards-check-qualification-preflight/scripts/review_source_receipts.py", line 264, in main
+    result = review(json.loads(raw), json.loads(previous) if previous is not None else None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0fb80ffd22f/standards-check-qualification-preflight/scripts/review_source_receipts.py", line 163, in review
+    now = index(current)
+          ^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0fb80ffd22f/standards-check-qualification-preflight/scripts/review_source_receipts.py", line 113, in index
+    raise ValueError("unsupported source receipt; use a survey or authoritative article report")
+ValueError: unsupported source receipt; use a survey or authoritative article report

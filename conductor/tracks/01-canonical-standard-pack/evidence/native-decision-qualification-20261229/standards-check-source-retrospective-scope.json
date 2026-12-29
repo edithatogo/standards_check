@@ -1,0 +1,12 @@
+{
+  "receipt_sha256": "21e4229467bdd1695673892ce44f76a9376a2f89bfed494c613856768ceda905",
+  "receipt_kind": "standardflow_qualification_registry_preflight",
+  "reviewer_sha256": "e8f51c6d904377577e7dd6f6fabccce4546afed9bf525720f82fd2ac88ffc7cd",
+  "exit_code": 1,
+  "result": "not_applicable",
+  "reason": "The unchanged index() accepts source survey records with id, or authoritative article editions with edition. This registry preflight has neither; its nested selection records use record_id and describe qualification metadata, not source-acquisition observations.",
+  "output_created": false,
+  "input_converted": false,
+  "native_execution": false,
+  "scoring_performed": false
+}

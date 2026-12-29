@@ -1,0 +1,78 @@
+name: Native decision qualification preflight
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-decision-qualification.yml'
+      - 'experiments/native-decision-qualification/**'
+      - 'contracts/examples/native-decision-development-v1.protocol.json'
+      - 'contracts/examples/semantic-reconciliation-synthetic-v1.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-decision-qualification.yml'
+      - 'experiments/native-decision-qualification/**'
+      - 'contracts/examples/native-decision-development-v1.protocol.json'
+      - 'contracts/examples/semantic-reconciliation-synthetic-v1.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+concurrency:
+  group: native-decision-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Check out received selector and original evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: f07555443d26459ffb6412c210e59b44034e4f63
+          path: target/qualification-registry
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify authored compatibility cases with the shared selector
+        env:
+          PYTHONPATH: ${{ github.workspace }}/target/qualification-registry/src
+        run: |
+          test "$(git -C target/qualification-registry rev-parse HEAD)" = 'f07555443d26459ffb6412c210e59b44034e4f63'
+          python -B -m unittest discover -s experiments/native-decision-qualification -p 'test_*.py' -v
+      - name: Retain the explicit no-match fixture query
+        env:
+          PYTHONPATH: ${{ github.workspace }}/target/qualification-registry/src
+        run: |
+          mkdir -p target/qualification-preflight
+          python -B experiments/native-decision-qualification/preflight.py \
+            --registry-root target/qualification-registry \
+            --hardware-id authored-cpu --runtime-id authored-runtime --as-of 2026-12-29 \
+            > target/qualification-preflight/no-match-fixture.json
+          python -c 'import json; from pathlib import Path; result = json.loads(Path("target/qualification-preflight/no-match-fixture.json").read_text()); assert result["selection"]["status"] == "no_match"; assert result["selection"]["execution_authorised"] is False'
+      - name: Preserve preflight metadata
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-decision-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/qualification-preflight/
+          if-no-files-found: warn
+          retention-days: 14

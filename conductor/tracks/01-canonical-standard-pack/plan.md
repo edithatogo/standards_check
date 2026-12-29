@@ -669,3 +669,22 @@ coverage floors and source/scientific holds are unchanged. Require fresh protect
 checks on this merged candidate and actual receiving-main evidence; historical
 success on the old branch is not current qualification. No model run or scientific
 promotion is inferred from this dependency-conflict repair.
+
+## Optional qualification lookup — 29 December 2026
+
+T01.063–064 / #111/#158, Tracks 01/05: the isolated
+[native decision qualification preflight](../../../experiments/native-decision-qualification/README.md)
+reuses the received `models_lang` 0.6.0 deterministic selector at
+`f07555443d26459ffb6412c210e59b44034e4f63`. Its separate source/schema pins,
+authored compatibility tests and read-only workflow preserve the original
+`ae72bcc2c39e2ea91319af5b11e29d69547ec987` native parser dependency and the
+unchanged 36-case development protocol, fixture, question order and thresholds.
+
+Source candidate: exact task, runtime, hardware and data/use scope matching;
+functional-only rejection; explicit no-match; invalid/missing evidence states;
+and no execution, deployment or canonical-pack authority. The received registry
+contains no passing task qualification for this consumer. Local authored checks
+and an original-registry no-match lookup are software compatibility evidence.
+Independent review, complete applicable hosted checks, protected receiving and
+post-merge verification remain required. This increment does not close the
+existing independent-reference, actual native execution or scientific gates.
